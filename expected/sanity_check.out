@@ -1,0 +1,236 @@
+== A. symbolic identities (sympy) ==
+   [ok]  F(psi) = Res / (2 y^2)  with psi = y G - 1, eta = (2 sqrt2/3) y^(3/2)
+   [ok]  L[eta^(1/6) exp(+1 eta)] = 0
+   [ok]  L[eta^(1/6) exp(-1 eta)] = 0
+   [ok]  Wronskian psi1 psi2' - psi1' psi2 = 2 eta^(1/3)
+   [ok]  F(psi_N + e) - F(psi_N) = L e - V e + Q(e)
+   [ok]  Q(0) = Q'(0) = 0, Q''(e) = 3 (1 + psi_N + e)^-4
+== A2. the series recurrence of stlib against a separately written recurrence (the form used by the integrator) ==
+   [ok]  g_k identical in Q[C] for k = 1..80
+   [ok]  g5 = 3 C^2/8, g6 = -3 C
+== B. T[L e_t] = e_t for e_t = eta^-3  (T f(eta) = -int_0^inf (eta/(eta+is))^(1/6) sin(s) f(eta+is) ds) ==
+   [ok]  eta = (7.3 + 0.0j): relative difference 0.0
+   [ok]  eta = (0.0 + 7.3j): relative difference 0.0
+   [ok]  eta = (5.0 + 5.5j): relative difference 0.0
+   [ok]  eta = (-2.0 + 7.2j): relative difference 1.54e-51
+   [ok]  eta = (8.0 - 0.9j): relative difference 0.0
+== E. coefficient bounds of the main set and of the line set (R0 = 14, N = 75) at sample points ==
+   (200 digits here: Res_75 at |y| = 42 is of size 1e-53, below 50-digit working precision; a first run at 50 digits
+    can report a spurious excess there)
+   [ok]  N = 11, R = 39/10: max over samples of |Res_N||y|^(N-2)/M = 0.6641, |V||eta|^(4/3)/v = 0.5265, |psi_N||y|^2/P2 = 0.641
+   [ok]  N = 75, R = 14: max over samples of |Res_N||y|^(N-2)/M = 0.4483, |V||eta|^(4/3)/v = 0.8998, |psi_N||y|^2/P2 = 0.9204
+== F. Wiener norms gbar_k against sampled maxima of |g_k(C)| ==
+   [ok]  k = 11: gbar_k / max_[0,1]|g_k| = 1.103,  gbar_k / max over 720 points of |C - 1/2| = 11/20 = 1.001
+   [ok]  k = 30: gbar_k / max_[0,1]|g_k| = 1.163,  gbar_k / max over 720 points of |C - 1/2| = 11/20 = 1.119
+   [ok]  k = 45: gbar_k / max_[0,1]|g_k| = 1.216,  gbar_k / max over 720 points of |C - 1/2| = 11/20 = 1.159
+   [ok]  k = 60: gbar_k / max_[0,1]|g_k| = 1.257,  gbar_k / max over 720 points of |C - 1/2| = 11/20 = 1.181
+   [ok]  k = 75: gbar_k / max_[0,1]|g_k| = 1.29,  gbar_k / max over 720 points of |C - 1/2| = 11/20 = 1.195
+== G. the start error at y0 = 14 exp(i pi/3):  G0 from 60-digit integration down the ray from 20 exp(i pi/3)
+      (start G_126 there, certified error <= 3.2e-38), against the certified delta0, delta1, rho_real of (R0, N) = (14, 75) ==
+   [ok]  C = 0.0: |G0 - G_75| = 4.91e-24 <= delta0 = 7.4e-23 (ratio 15.1);  |y d/dy(G0 - G_75)| = 3.66e-22 <= delta1 = 5.57e-21 (ratio 15.2);  step-size difference 2.2e-60
+   [ok]  C = 0.0: |d/dC (G0 - G_75)| = 1.21e-23, |y d/dy d/dC (G0 - G_75)| = 9.28e-22, both <= rho_real = 1.11e-19 (ratios 9.19e+3, 120.0);  12- and 24-point rules differ by 1.4e-51
+   [ok]  C = 0.5: |G0 - G_75| = 9.04e-24 <= delta0 = 7.4e-23 (ratio 8.18);  |y d/dy(G0 - G_75)| = 6.83e-22 <= delta1 = 5.57e-21 (ratio 8.16);  step-size difference 1.2e-60
+   [ok]  C = 0.5: |d/dC (G0 - G_75)| = 7.14e-24, |y d/dy d/dC (G0 - G_75)| = 5.49e-22, both <= rho_real = 1.11e-19 (ratios 1.56e+4, 203.0);  12- and 24-point rules differ by 1.3e-51
+   [ok]  C = 0.8158: |G0 - G_75| = 1.04e-23 <= delta0 = 7.4e-23 (ratio 7.12);  |y d/dy(G0 - G_75)| = 7.88e-22 <= delta1 = 5.57e-21 (ratio 7.07);  step-size difference 2.0e-60
+   [ok]  C = 0.8158: |d/dC (G0 - G_75)| = 7.56e-24, |y d/dy d/dC (G0 - G_75)| = 5.69e-22, both <= rho_real = 1.11e-19 (ratios 1.47e+4, 196.0);  12- and 24-point rules differ by 1.2e-51
+   [ok]  C = 1.0: |G0 - G_75| = 1.02e-23 <= delta0 = 7.4e-23 (ratio 7.22);  |y d/dy(G0 - G_75)| = 7.79e-22 <= delta1 = 5.57e-21 (ratio 7.15);  step-size difference 1.4e-60
+   [ok]  C = 1.0: |d/dC (G0 - G_75)| = 1.26e-23, |y d/dy d/dC (G0 - G_75)| = 9.39e-22, both <= rho_real = 1.11e-19 (ratios 8.88e+3, 119.0);  12- and 24-point rules differ by 1.1e-51
+   [ok]  C = (0.5 + 0.525j): |G0 - G_75| = 1.39e-23 <= delta0 = 7.4e-23 (ratio 5.33);  |y d/dy(G0 - G_75)| = 1.05e-21 <= delta1 = 5.57e-21 (ratio 5.31);  step-size difference 3.5e-60
+== C. line bounds at y0 = 14 exp(i pi/3) against differences of truncations (|G_75 - G_N| <= bound_N + bound_75) ==
+   [ok]  C = 0.0, N = 20: |G_75 - G_N| = 6.7e-16 (bound 2.37e-14, ratio 35.4);  |y d/dy| = 1.46e-14 (bound 1.79e-12)
+   [ok]  C = 0.0, N = 40: |G_75 - G_N| = 2.17e-21 (bound 5.82e-20, ratio 26.8);  |y d/dy| = 9.21e-20 (bound 4.39e-18)
+   [ok]  C = 0.0, N = 60: |G_75 - G_N| = 2.15e-23 (bound 2.12e-22, ratio 9.88);  |y d/dy| = 1.36e-21 (bound 1.6e-20)
+   [ok]  C = 0.0, N = 70: |G_75 - G_N| = 1.02e-23 (bound 8.24e-23, ratio 8.12);  |y d/dy| = 7.42e-22 (bound 6.21e-21)
+   [ok]  C = 0.5, N = 20: |G_75 - G_N| = 1.6e-15 (bound 2.37e-14, ratio 14.8);  |y d/dy| = 3.34e-14 (bound 1.79e-12)
+   [ok]  C = 0.5, N = 40: |G_75 - G_N| = 1.65e-21 (bound 5.82e-20, ratio 35.3);  |y d/dy| = 6.75e-20 (bound 4.39e-18)
+   [ok]  C = 0.5, N = 60: |G_75 - G_N| = 3.55e-23 (bound 2.12e-22, ratio 5.98);  |y d/dy| = 2.29e-21 (bound 1.6e-20)
+   [ok]  C = 0.5, N = 70: |G_75 - G_N| = 8.28e-24 (bound 8.24e-23, ratio 9.96);  |y d/dy| = 6.31e-22 (bound 6.21e-21)
+   [ok]  C = 1.0, N = 20: |G_75 - G_N| = 3.45e-15 (bound 2.37e-14, ratio 6.88);  |y d/dy| = 7.21e-14 (bound 1.79e-12)
+   [ok]  C = 1.0, N = 40: |G_75 - G_N| = 7.89e-21 (bound 5.82e-20, ratio 7.38);  |y d/dy| = 3.19e-19 (bound 4.39e-18)
+   [ok]  C = 1.0, N = 60: |G_75 - G_N| = 3.89e-23 (bound 2.12e-22, ratio 5.47);  |y d/dy| = 2.53e-21 (bound 1.6e-20)
+   [ok]  C = 1.0, N = 70: |G_75 - G_N| = 1.93e-24 (bound 8.24e-23, ratio 42.7);  |y d/dy| = 7.67e-23 (bound 6.21e-21)
+   [ok]  C = (0.5 + 0.55j), N = 20: |G_75 - G_N| = 3.01e-15 (bound 2.37e-14, ratio 7.89);  |y d/dy| = 6.3e-14 (bound 1.79e-12)
+   [ok]  C = (0.5 + 0.55j), N = 40: |G_75 - G_N| = 9.02e-21 (bound 5.82e-20, ratio 6.46);  |y d/dy| = 3.7e-19 (bound 4.39e-18)
+   [ok]  C = (0.5 + 0.55j), N = 60: |G_75 - G_N| = 5.46e-23 (bound 2.12e-22, ratio 3.89);  |y d/dy| = 3.53e-21 (bound 1.6e-20)
+   [ok]  C = (0.5 + 0.55j), N = 70: |G_75 - G_N| = 1.38e-23 (bound 8.24e-23, ratio 5.96);  |y d/dy| = 1.0e-21 (bound 6.21e-21)
+   [ok]  C = -0.05, N = 20: |G_75 - G_N| = 7.72e-16 (bound 2.37e-14, ratio 30.7);  |y d/dy| = 1.67e-14 (bound 1.79e-12)
+   [ok]  C = -0.05, N = 40: |G_75 - G_N| = 2.38e-21 (bound 5.82e-20, ratio 24.5);  |y d/dy| = 1.0e-19 (bound 4.39e-18)
+   [ok]  C = -0.05, N = 60: |G_75 - G_N| = 2.06e-23 (bound 2.12e-22, ratio 10.3);  |y d/dy| = 1.3e-21 (bound 1.6e-20)
+   [ok]  C = -0.05, N = 70: |G_75 - G_N| = 1.02e-23 (bound 8.24e-23, ratio 8.09);  |y d/dy| = 7.42e-22 (bound 6.21e-21)
+== D. 50-digit integration from y0 = 14 exp(i pi/3) (start G_75) against the certified region bounds ==
+  C = 0.0
+   largest difference of G between the two step sizes: 7.82e-42
+   [ok]     ray |y|=8  N = 11: |G0 - G_N| = 9.22e-9 <= 2.29e-6 (ratio 248.0);  |y d/dy(G0 - G_N)| = 1.16e-7 <= 7.61e-5 (ratio 655.0)
+   [ok]     ray |y|=8  N = 16: |G0 - G_N| = 3.43e-10 <= 5.7e-8 (ratio 167.0);  |y d/dy(G0 - G_N)| = 6.27e-9 <= 1.9e-6 (ratio 303.0)
+   [ok]     ray |y|=8  N = 20: |G0 - G_N| = 1.13e-10 <= 9.32e-9 (ratio 82.8);  |y d/dy(G0 - G_N)| = 2.38e-9 <= 3.1e-7 (ratio 130.0)
+   [ok]     ray |y|=6  N = 11: |G0 - G_N| = 3.32e-7 <= 4.69e-5 (ratio 141.0);  |y d/dy(G0 - G_N)| = 4.07e-6 <= 0.00103 (ratio 254.0)
+   [ok]     ray |y|=6  N = 16: |G0 - G_N| = 6.19e-8 <= 4.93e-6 (ratio 79.6);  |y d/dy(G0 - G_N)| = 1.1e-6 <= 0.000109 (ratio 98.4)
+   [ok]     ray |y|=5  N = 11: |G0 - G_N| = 3.04e-6 <= 0.000318 (ratio 105.0);  |y d/dy(G0 - G_N)| = 3.64e-5 <= 0.00543 (ratio 149.0)
+   [ok]     ray |y|=3.9  N = 11: |G0 - G_N| = 5.67e-5 <= 0.00433 (ratio 76.2);  |y d/dy(G0 - G_N)| = 0.000656 <= 0.0525 (ratio 80.0)
+   [ok]     |y|=3.9, arg = pi/3+0.2  N = 11: |G0 - G_N| = 5.88e-5 <= 0.00433 (ratio 73.5);  |y d/dy(G0 - G_N)| = 0.000681 <= 0.0525 (ratio 77.1)
+   [ok]     |y|=3.9, arg = pi/6  N = 11: |G0 - G_N| = 7.37e-5 <= 0.00433 (ratio 58.7);  |y d/dy(G0 - G_N)| = 0.000855 <= 0.0525 (ratio 61.4)
+   [ok]     real y = 3.9  N = 11: |G0 - G_N| = 0.000204 <= 0.00433 (ratio 21.2);  |y d/dy(G0 - G_N)| = 0.00241 <= 0.0525 (ratio 21.8)
+   [ok]     y = 3.93 exp(-0.08i)  N = 11: |G0 - G_N| = 0.000247 <= 0.00418 (ratio 16.9);  |y d/dy(G0 - G_N)| = 0.00293 <= 0.0513 (ratio 17.5)
+   [ok]     real y = 4  N = 11: |G0 - G_N| = 0.000153 <= 0.00332 (ratio 21.7);  |y d/dy(G0 - G_N)| = 0.00183 <= 0.0417 (ratio 22.8)
+   [ok]     real y = 5  N = 11: |G0 - G_N| = 9.81e-6 <= 0.000318 (ratio 32.4);  |y d/dy(G0 - G_N)| = 0.000132 <= 0.00543 (ratio 41.1)
+   [ok]     real y = 6  N = 11: |G0 - G_N| = 8.01e-7 <= 4.69e-5 (ratio 58.6);  |y d/dy(G0 - G_N)| = 1.15e-5 <= 0.00103 (ratio 89.8)
+   [ok]     real y = 6  N = 16: |G0 - G_N| = 2.57e-7 <= 4.93e-6 (ratio 19.2);  |y d/dy(G0 - G_N)| = 4.93e-6 <= 0.000109 (ratio 22.0)
+   [ok]     real y = 8  N = 11: |G0 - G_N| = 1.33e-8 <= 2.29e-6 (ratio 173.0);  |y d/dy(G0 - G_N)| = 1.84e-7 <= 7.61e-5 (ratio 414.0)
+   [ok]     real y = 8  N = 16: |G0 - G_N| = 7.89e-10 <= 5.7e-8 (ratio 72.3);  |y d/dy(G0 - G_N)| = 1.65e-8 <= 1.9e-6 (ratio 115.0)
+   [ok]     real y = 8  N = 20: |G0 - G_N| = 3.42e-10 <= 9.32e-9 (ratio 27.2);  |y d/dy(G0 - G_N)| = 8.22e-9 <= 3.1e-7 (ratio 37.7)
+   G0(4) = 0.252346811839 -0.0001518528 i   (Re G0(4) * 4 = 1.0093872)
+   (3.8 s)
+  C = 0.5
+   largest difference of G between the two step sizes: 6.45e-42
+   [ok]     ray |y|=8  N = 11: |G0 - G_N| = 1.72e-8 <= 2.29e-6 (ratio 133.0);  |y d/dy(G0 - G_N)| = 2.03e-7 <= 7.61e-5 (ratio 376.0)
+   [ok]     ray |y|=8  N = 16: |G0 - G_N| = 2.55e-10 <= 5.7e-8 (ratio 224.0);  |y d/dy(G0 - G_N)| = 4.5e-9 <= 1.9e-6 (ratio 422.0)
+   [ok]     ray |y|=8  N = 20: |G0 - G_N| = 1.77e-10 <= 9.32e-9 (ratio 52.6);  |y d/dy(G0 - G_N)| = 3.66e-9 <= 3.1e-7 (ratio 84.7)
+   [ok]     ray |y|=6  N = 11: |G0 - G_N| = 5.03e-7 <= 4.69e-5 (ratio 93.4);  |y d/dy(G0 - G_N)| = 5.88e-6 <= 0.00103 (ratio 176.0)
+   [ok]     ray |y|=6  N = 16: |G0 - G_N| = 4.11e-8 <= 4.93e-6 (ratio 120.0);  |y d/dy(G0 - G_N)| = 7.3e-7 <= 0.000109 (ratio 149.0)
+   [ok]     ray |y|=5  N = 11: |G0 - G_N| = 4.18e-6 <= 0.000318 (ratio 76.1);  |y d/dy(G0 - G_N)| = 4.85e-5 <= 0.00543 (ratio 112.0)
+   [ok]     ray |y|=3.9  N = 11: |G0 - G_N| = 7.22e-5 <= 0.00433 (ratio 59.9);  |y d/dy(G0 - G_N)| = 0.000821 <= 0.0525 (ratio 64.0)
+   [ok]     |y|=3.9, arg = pi/3+0.2  N = 11: |G0 - G_N| = 8.37e-5 <= 0.00433 (ratio 51.7);  |y d/dy(G0 - G_N)| = 0.000948 <= 0.0525 (ratio 55.4)
+   [ok]     |y|=3.9, arg = pi/6  N = 11: |G0 - G_N| = 5.81e-5 <= 0.00433 (ratio 74.5);  |y d/dy(G0 - G_N)| = 0.000678 <= 0.0525 (ratio 77.4)
+   [ok]     real y = 3.9  N = 11: |G0 - G_N| = 6.93e-5 <= 0.00433 (ratio 62.4);  |y d/dy(G0 - G_N)| = 0.000912 <= 0.0525 (ratio 57.6)
+   [ok]     y = 3.93 exp(-0.08i)  N = 11: |G0 - G_N| = 7.35e-5 <= 0.00418 (ratio 56.8);  |y d/dy(G0 - G_N)| = 0.000995 <= 0.0513 (ratio 51.5)
+   [ok]     real y = 4  N = 11: |G0 - G_N| = 4.96e-5 <= 0.00332 (ratio 66.8);  |y d/dy(G0 - G_N)| = 0.000665 <= 0.0417 (ratio 62.6)
+   [ok]     real y = 5  N = 11: |G0 - G_N| = 1.94e-6 <= 0.000318 (ratio 164.0);  |y d/dy(G0 - G_N)| = 3.01e-5 <= 0.00543 (ratio 181.0)
+   [ok]     real y = 6  N = 11: |G0 - G_N| = 1.86e-7 <= 4.69e-5 (ratio 252.0);  |y d/dy(G0 - G_N)| = 1.92e-6 <= 0.00103 (ratio 538.0)
+   [ok]     real y = 6  N = 16: |G0 - G_N| = 5.43e-8 <= 4.93e-6 (ratio 90.7);  |y d/dy(G0 - G_N)| = 1.1e-6 <= 0.000109 (ratio 98.5)
+   [ok]     real y = 8  N = 11: |G0 - G_N| = 1.04e-8 <= 2.29e-6 (ratio 221.0);  |y d/dy(G0 - G_N)| = 1.12e-7 <= 7.61e-5 (ratio 679.0)
+   [ok]     real y = 8  N = 16: |G0 - G_N| = 1.31e-10 <= 5.7e-8 (ratio 437.0);  |y d/dy(G0 - G_N)| = 2.78e-9 <= 1.9e-6 (ratio 683.0)
+   [ok]     real y = 8  N = 20: |G0 - G_N| = 5.94e-11 <= 9.32e-9 (ratio 157.0);  |y d/dy(G0 - G_N)| = 1.17e-9 <= 3.1e-7 (ratio 265.0)
+   G0(4) = 0.248047877902 -3.9157874e-5 i   (Re G0(4) * 4 = 0.99219151)
+   (4.0 s)
+  C = 0.8158
+   largest difference of G between the two step sizes: 5.54e-42
+   [ok]     ray |y|=8  N = 11: |G0 - G_N| = 2.96e-8 <= 2.29e-6 (ratio 77.4);  |y d/dy(G0 - G_N)| = 3.49e-7 <= 7.61e-5 (ratio 218.0)
+   [ok]     ray |y|=8  N = 16: |G0 - G_N| = 5.77e-10 <= 5.7e-8 (ratio 98.8);  |y d/dy(G0 - G_N)| = 9.56e-9 <= 1.9e-6 (ratio 198.0)
+   [ok]     ray |y|=8  N = 20: |G0 - G_N| = 3.07e-10 <= 9.32e-9 (ratio 30.4);  |y d/dy(G0 - G_N)| = 6.33e-9 <= 3.1e-7 (ratio 49.0)
+   [ok]     ray |y|=6  N = 11: |G0 - G_N| = 8.59e-7 <= 4.69e-5 (ratio 54.7);  |y d/dy(G0 - G_N)| = 9.99e-6 <= 0.00103 (ratio 104.0)
+   [ok]     ray |y|=6  N = 16: |G0 - G_N| = 6.59e-8 <= 4.93e-6 (ratio 74.8);  |y d/dy(G0 - G_N)| = 1.09e-6 <= 0.000109 (ratio 99.9)
+   [ok]     ray |y|=5  N = 11: |G0 - G_N| = 7.07e-6 <= 0.000318 (ratio 45.0);  |y d/dy(G0 - G_N)| = 8.13e-5 <= 0.00543 (ratio 66.8)
+   [ok]     ray |y|=3.9  N = 11: |G0 - G_N| = 0.00012 <= 0.00433 (ratio 36.1);  |y d/dy(G0 - G_N)| = 0.00135 <= 0.0525 (ratio 38.8)
+   [ok]     |y|=3.9, arg = pi/3+0.2  N = 11: |G0 - G_N| = 0.000137 <= 0.00433 (ratio 31.6);  |y d/dy(G0 - G_N)| = 0.00155 <= 0.0525 (ratio 33.9)
+   [ok]     |y|=3.9, arg = pi/6  N = 11: |G0 - G_N| = 9.74e-5 <= 0.00433 (ratio 44.4);  |y d/dy(G0 - G_N)| = 0.0011 <= 0.0525 (ratio 47.7)
+   [ok]     real y = 3.9  N = 11: |G0 - G_N| = 9.16e-5 <= 0.00433 (ratio 47.2);  |y d/dy(G0 - G_N)| = 0.00104 <= 0.0525 (ratio 50.7)
+   [ok]     y = 3.93 exp(-0.08i)  N = 11: |G0 - G_N| = 8.41e-5 <= 0.00418 (ratio 49.7);  |y d/dy(G0 - G_N)| = 0.000952 <= 0.0513 (ratio 53.8)
+   [ok]     real y = 4  N = 11: |G0 - G_N| = 6.87e-5 <= 0.00332 (ratio 48.2);  |y d/dy(G0 - G_N)| = 0.000779 <= 0.0417 (ratio 53.5)
+   [ok]     real y = 5  N = 11: |G0 - G_N| = 5.42e-6 <= 0.000318 (ratio 58.7);  |y d/dy(G0 - G_N)| = 6.2e-5 <= 0.00543 (ratio 87.7)
+   [ok]     real y = 6  N = 11: |G0 - G_N| = 6.7e-7 <= 4.69e-5 (ratio 70.1);  |y d/dy(G0 - G_N)| = 7.71e-6 <= 0.00103 (ratio 134.0)
+   [ok]     real y = 6  N = 16: |G0 - G_N| = 1.34e-8 <= 4.93e-6 (ratio 368.0);  |y d/dy(G0 - G_N)| = 1.79e-7 <= 0.000109 (ratio 608.0)
+   [ok]     real y = 8  N = 11: |G0 - G_N| = 2.4e-8 <= 2.29e-6 (ratio 95.3);  |y d/dy(G0 - G_N)| = 2.79e-7 <= 7.61e-5 (ratio 273.0)
+   [ok]     real y = 8  N = 16: |G0 - G_N| = 2.14e-10 <= 5.7e-8 (ratio 267.0);  |y d/dy(G0 - G_N)| = 3.22e-9 <= 1.9e-6 (ratio 589.0)
+   [ok]     real y = 8  N = 20: |G0 - G_N| = 2.39e-10 <= 9.32e-9 (ratio 39.1);  |y d/dy(G0 - G_N)| = 4.89e-9 <= 3.1e-7 (ratio 63.3)
+   G0(4) = 0.245467075903 5.8097649e-10 i   (Re G0(4) * 4 = 0.9818683)
+   (4.4 s)
+  C = 1.0
+   largest difference of G between the two step sizes: 5.52e-42
+   [ok]     ray |y|=8  N = 11: |G0 - G_N| = 3.74e-8 <= 2.29e-6 (ratio 61.2);  |y d/dy(G0 - G_N)| = 4.42e-7 <= 7.61e-5 (ratio 172.0)
+   [ok]     ray |y|=8  N = 16: |G0 - G_N| = 9.15e-10 <= 5.7e-8 (ratio 62.3);  |y d/dy(G0 - G_N)| = 1.51e-8 <= 1.9e-6 (ratio 126.0)
+   [ok]     ray |y|=8  N = 20: |G0 - G_N| = 3.93e-10 <= 9.32e-9 (ratio 23.7);  |y d/dy(G0 - G_N)| = 8.11e-9 <= 3.1e-7 (ratio 38.2)
+   [ok]     ray |y|=6  N = 11: |G0 - G_N| = 1.1e-6 <= 4.69e-5 (ratio 42.9);  |y d/dy(G0 - G_N)| = 1.28e-5 <= 0.00103 (ratio 81.0)
+   [ok]     ray |y|=6  N = 16: |G0 - G_N| = 1.01e-7 <= 4.93e-6 (ratio 48.6);  |y d/dy(G0 - G_N)| = 1.65e-6 <= 0.000109 (ratio 65.8)
+   [ok]     ray |y|=5  N = 11: |G0 - G_N| = 9.06e-6 <= 0.000318 (ratio 35.1);  |y d/dy(G0 - G_N)| = 0.000104 <= 0.00543 (ratio 52.0)
+   [ok]     ray |y|=3.9  N = 11: |G0 - G_N| = 0.000155 <= 0.00433 (ratio 28.0);  |y d/dy(G0 - G_N)| = 0.00175 <= 0.0525 (ratio 30.0)
+   [ok]     |y|=3.9, arg = pi/3+0.2  N = 11: |G0 - G_N| = 0.000176 <= 0.00433 (ratio 24.6);  |y d/dy(G0 - G_N)| = 0.00199 <= 0.0525 (ratio 26.3)
+   [ok]     |y|=3.9, arg = pi/6  N = 11: |G0 - G_N| = 0.000127 <= 0.00433 (ratio 34.0);  |y d/dy(G0 - G_N)| = 0.00144 <= 0.0525 (ratio 36.6)
+   [ok]     real y = 3.9  N = 11: |G0 - G_N| = 0.000124 <= 0.00433 (ratio 34.9);  |y d/dy(G0 - G_N)| = 0.00135 <= 0.0525 (ratio 38.8)
+   [ok]     y = 3.93 exp(-0.08i)  N = 11: |G0 - G_N| = 0.000117 <= 0.00418 (ratio 35.9);  |y d/dy(G0 - G_N)| = 0.00125 <= 0.0513 (ratio 41.1)
+   [ok]     real y = 4  N = 11: |G0 - G_N| = 9.41e-5 <= 0.00332 (ratio 35.2);  |y d/dy(G0 - G_N)| = 0.00103 <= 0.0417 (ratio 40.4)
+   [ok]     real y = 5  N = 11: |G0 - G_N| = 7.75e-6 <= 0.000318 (ratio 41.1);  |y d/dy(G0 - G_N)| = 8.88e-5 <= 0.00543 (ratio 61.2)
+   [ok]     real y = 6  N = 11: |G0 - G_N| = 9.31e-7 <= 4.69e-5 (ratio 50.4);  |y d/dy(G0 - G_N)| = 1.09e-5 <= 0.00103 (ratio 94.7)
+   [ok]     real y = 6  N = 16: |G0 - G_N| = 3.46e-8 <= 4.93e-6 (ratio 142.0);  |y d/dy(G0 - G_N)| = 6.05e-7 <= 0.000109 (ratio 180.0)
+   [ok]     real y = 8  N = 11: |G0 - G_N| = 3.18e-8 <= 2.29e-6 (ratio 72.0);  |y d/dy(G0 - G_N)| = 3.73e-7 <= 7.61e-5 (ratio 204.0)
+   [ok]     real y = 8  N = 16: |G0 - G_N| = 4.22e-10 <= 5.7e-8 (ratio 135.0);  |y d/dy(G0 - G_N)| = 6.37e-9 <= 1.9e-6 (ratio 298.0)
+   [ok]     real y = 8  N = 20: |G0 - G_N| = 3.33e-10 <= 9.32e-9 (ratio 28.0);  |y d/dy(G0 - G_N)| = 6.91e-9 <= 3.1e-7 (ratio 44.8)
+   G0(4) = 0.244007163624 1.4288467e-5 i   (Re G0(4) * 4 = 0.97602865)
+   (3.9 s)
+  C = 1.05
+   largest difference of G between the two step sizes: 6.95e-42
+   [ok]     ray |y|=8  N = 11: |G0 - G_N| = 3.96e-8 <= 2.29e-6 (ratio 57.8);  |y d/dy(G0 - G_N)| = 4.68e-7 <= 7.61e-5 (ratio 163.0)
+   [ok]     ray |y|=8  N = 16: |G0 - G_N| = 1.02e-9 <= 5.7e-8 (ratio 55.7);  |y d/dy(G0 - G_N)| = 1.69e-8 <= 1.9e-6 (ratio 112.0)
+   [ok]     ray |y|=8  N = 20: |G0 - G_N| = 4.17e-10 <= 9.32e-9 (ratio 22.4);  |y d/dy(G0 - G_N)| = 8.62e-9 <= 3.1e-7 (ratio 36.0)
+   [ok]     ray |y|=6  N = 11: |G0 - G_N| = 1.16e-6 <= 4.69e-5 (ratio 40.4);  |y d/dy(G0 - G_N)| = 1.36e-5 <= 0.00103 (ratio 76.2)
+   [ok]     ray |y|=6  N = 16: |G0 - G_N| = 1.13e-7 <= 4.93e-6 (ratio 43.5);  |y d/dy(G0 - G_N)| = 1.85e-6 <= 0.000109 (ratio 58.8)
+   [ok]     ray |y|=5  N = 11: |G0 - G_N| = 9.63e-6 <= 0.000318 (ratio 33.1);  |y d/dy(G0 - G_N)| = 0.000111 <= 0.00543 (ratio 48.9)
+   [ok]     ray |y|=3.9  N = 11: |G0 - G_N| = 0.000165 <= 0.00433 (ratio 26.2);  |y d/dy(G0 - G_N)| = 0.00187 <= 0.0525 (ratio 28.1)
+   [ok]     |y|=3.9, arg = pi/3+0.2  N = 11: |G0 - G_N| = 0.000187 <= 0.00433 (ratio 23.1);  |y d/dy(G0 - G_N)| = 0.00213 <= 0.0525 (ratio 24.7)
+   [ok]     |y|=3.9, arg = pi/6  N = 11: |G0 - G_N| = 0.000136 <= 0.00433 (ratio 31.8);  |y d/dy(G0 - G_N)| = 0.00153 <= 0.0525 (ratio 34.2)
+   [ok]     real y = 3.9  N = 11: |G0 - G_N| = 0.000133 <= 0.00433 (ratio 32.4);  |y d/dy(G0 - G_N)| = 0.00145 <= 0.0525 (ratio 36.2)
+   [ok]     y = 3.93 exp(-0.08i)  N = 11: |G0 - G_N| = 0.000126 <= 0.00418 (ratio 33.2);  |y d/dy(G0 - G_N)| = 0.00134 <= 0.0513 (ratio 38.3)
+   [ok]     real y = 4  N = 11: |G0 - G_N| = 0.000101 <= 0.00332 (ratio 32.7);  |y d/dy(G0 - G_N)| = 0.00111 <= 0.0417 (ratio 37.7)
+   [ok]     real y = 5  N = 11: |G0 - G_N| = 8.36e-6 <= 0.000318 (ratio 38.1);  |y d/dy(G0 - G_N)| = 9.6e-5 <= 0.00543 (ratio 56.6)
+   [ok]     real y = 6  N = 11: |G0 - G_N| = 1.0e-6 <= 4.69e-5 (ratio 46.9);  |y d/dy(G0 - G_N)| = 1.18e-5 <= 0.00103 (ratio 88.0)
+   [ok]     real y = 6  N = 16: |G0 - G_N| = 4.26e-8 <= 4.93e-6 (ratio 116.0);  |y d/dy(G0 - G_N)| = 7.47e-7 <= 0.000109 (ratio 145.0)
+   [ok]     real y = 8  N = 11: |G0 - G_N| = 3.39e-8 <= 2.29e-6 (ratio 67.6);  |y d/dy(G0 - G_N)| = 3.98e-7 <= 7.61e-5 (ratio 191.0)
+   [ok]     real y = 8  N = 16: |G0 - G_N| = 4.97e-10 <= 5.7e-8 (ratio 115.0);  |y d/dy(G0 - G_N)| = 7.56e-9 <= 1.9e-6 (ratio 251.0)
+   [ok]     real y = 8  N = 20: |G0 - G_N| = 3.57e-10 <= 9.32e-9 (ratio 26.1);  |y d/dy(G0 - G_N)| = 7.43e-9 <= 3.1e-7 (ratio 41.7)
+   G0(4) = 0.243616464186 1.7258616e-5 i   (Re G0(4) * 4 = 0.97446586)
+   (3.7 s)
+  C = -0.05
+   largest difference of G between the two step sizes: 5.85e-42
+   [ok]     ray |y|=8  N = 11: |G0 - G_N| = 1.03e-8 <= 2.29e-6 (ratio 223.0);  |y d/dy(G0 - G_N)| = 1.28e-7 <= 7.61e-5 (ratio 593.0)
+   [ok]     ray |y|=8  N = 16: |G0 - G_N| = 3.73e-10 <= 5.7e-8 (ratio 153.0);  |y d/dy(G0 - G_N)| = 6.79e-9 <= 1.9e-6 (ratio 279.0)
+   [ok]     ray |y|=8  N = 20: |G0 - G_N| = 1.22e-10 <= 9.32e-9 (ratio 76.3);  |y d/dy(G0 - G_N)| = 2.57e-9 <= 3.1e-7 (ratio 121.0)
+   [ok]     ray |y|=6  N = 11: |G0 - G_N| = 3.6e-7 <= 4.69e-5 (ratio 130.0);  |y d/dy(G0 - G_N)| = 4.39e-6 <= 0.00103 (ratio 236.0)
+   [ok]     ray |y|=6  N = 16: |G0 - G_N| = 6.6e-8 <= 4.93e-6 (ratio 74.7);  |y d/dy(G0 - G_N)| = 1.17e-6 <= 0.000109 (ratio 92.7)
+   [ok]     ray |y|=5  N = 11: |G0 - G_N| = 3.25e-6 <= 0.000318 (ratio 97.9);  |y d/dy(G0 - G_N)| = 3.88e-5 <= 0.00543 (ratio 140.0)
+   [ok]     ray |y|=3.9  N = 11: |G0 - G_N| = 5.99e-5 <= 0.00433 (ratio 72.2);  |y d/dy(G0 - G_N)| = 0.00069 <= 0.0525 (ratio 76.1)
+   [ok]     |y|=3.9, arg = pi/3+0.2  N = 11: |G0 - G_N| = 6.11e-5 <= 0.00433 (ratio 70.7);  |y d/dy(G0 - G_N)| = 0.000705 <= 0.0525 (ratio 74.5)
+   [ok]     |y|=3.9, arg = pi/6  N = 11: |G0 - G_N| = 8.02e-5 <= 0.00433 (ratio 53.9);  |y d/dy(G0 - G_N)| = 0.000926 <= 0.0525 (ratio 56.7)
+   [ok]     real y = 3.9  N = 11: |G0 - G_N| = 0.000225 <= 0.00433 (ratio 19.2);  |y d/dy(G0 - G_N)| = 0.00264 <= 0.0525 (ratio 19.9)
+   [ok]     y = 3.93 exp(-0.08i)  N = 11: |G0 - G_N| = 0.000272 <= 0.00418 (ratio 15.3);  |y d/dy(G0 - G_N)| = 0.00322 <= 0.0513 (ratio 15.9)
+   [ok]     real y = 4  N = 11: |G0 - G_N| = 0.000169 <= 0.00332 (ratio 19.6);  |y d/dy(G0 - G_N)| = 0.00201 <= 0.0417 (ratio 20.7)
+   [ok]     real y = 5  N = 11: |G0 - G_N| = 1.1e-5 <= 0.000318 (ratio 28.9);  |y d/dy(G0 - G_N)| = 0.000147 <= 0.00543 (ratio 36.9)
+   [ok]     real y = 6  N = 11: |G0 - G_N| = 9.15e-7 <= 4.69e-5 (ratio 51.3);  |y d/dy(G0 - G_N)| = 1.31e-5 <= 0.00103 (ratio 79.2)
+   [ok]     real y = 6  N = 16: |G0 - G_N| = 2.88e-7 <= 4.93e-6 (ratio 17.1);  |y d/dy(G0 - G_N)| = 5.51e-6 <= 0.000109 (ratio 19.7)
+   [ok]     real y = 8  N = 11: |G0 - G_N| = 1.58e-8 <= 2.29e-6 (ratio 145.0);  |y d/dy(G0 - G_N)| = 2.16e-7 <= 7.61e-5 (ratio 352.0)
+   [ok]     real y = 8  N = 16: |G0 - G_N| = 9.15e-10 <= 5.7e-8 (ratio 62.4);  |y d/dy(G0 - G_N)| = 1.9e-8 <= 1.9e-6 (ratio 99.8)
+   [ok]     real y = 8  N = 20: |G0 - G_N| = 3.91e-10 <= 9.32e-9 (ratio 23.8);  |y d/dy(G0 - G_N)| = 9.35e-9 <= 3.1e-7 (ratio 33.1)
+   G0(4) = 0.252791701627 -0.00016737407 i   (Re G0(4) * 4 = 1.0111668)
+   (3.8 s)
+  C = (0.5 + 0.55j)
+   largest difference of G between the two step sizes: 7.07e-42
+   [ok]     ray |y|=8  N = 11: |G0 - G_N| = 3.26e-8 <= 2.29e-6 (ratio 70.2);  |y d/dy(G0 - G_N)| = 3.87e-7 <= 7.61e-5 (ratio 197.0)
+   [ok]     ray |y|=8  N = 16: |G0 - G_N| = 1.21e-9 <= 5.7e-8 (ratio 47.2);  |y d/dy(G0 - G_N)| = 2.08e-8 <= 1.9e-6 (ratio 91.4)
+   [ok]     ray |y|=8  N = 20: |G0 - G_N| = 3.41e-10 <= 9.32e-9 (ratio 27.3);  |y d/dy(G0 - G_N)| = 7.03e-9 <= 3.1e-7 (ratio 44.1)
+   [ok]     ray |y|=6  N = 11: |G0 - G_N| = 9.62e-7 <= 4.69e-5 (ratio 48.8);  |y d/dy(G0 - G_N)| = 1.12e-5 <= 0.00103 (ratio 92.2)
+   [ok]     ray |y|=6  N = 16: |G0 - G_N| = 1.63e-7 <= 4.93e-6 (ratio 30.3);  |y d/dy(G0 - G_N)| = 2.76e-6 <= 0.000109 (ratio 39.4)
+   [ok]     ray |y|=5  N = 11: |G0 - G_N| = 7.92e-6 <= 0.000318 (ratio 40.2);  |y d/dy(G0 - G_N)| = 9.1e-5 <= 0.00543 (ratio 59.7)
+   [ok]     ray |y|=3.9  N = 11: |G0 - G_N| = 0.000133 <= 0.00433 (ratio 32.6);  |y d/dy(G0 - G_N)| = 0.00149 <= 0.0525 (ratio 35.3)
+   [ok]     |y|=3.9, arg = pi/3+0.2  N = 11: |G0 - G_N| = 0.000153 <= 0.00433 (ratio 28.3);  |y d/dy(G0 - G_N)| = 0.00172 <= 0.0525 (ratio 30.5)
+   [ok]     |y|=3.9, arg = pi/6  N = 11: |G0 - G_N| = 0.000113 <= 0.00433 (ratio 38.3);  |y d/dy(G0 - G_N)| = 0.00125 <= 0.0525 (ratio 42.1)
+   [ok]     real y = 3.9  N = 11: |G0 - G_N| = 0.000163 <= 0.00433 (ratio 26.6);  |y d/dy(G0 - G_N)| = 0.00175 <= 0.0525 (ratio 30.0)
+   [ok]     y = 3.93 exp(-0.08i)  N = 11: |G0 - G_N| = 0.000177 <= 0.00418 (ratio 23.6);  |y d/dy(G0 - G_N)| = 0.00191 <= 0.0513 (ratio 26.8)
+   [ok]     real y = 4  N = 11: |G0 - G_N| = 0.000124 <= 0.00332 (ratio 26.7);  |y d/dy(G0 - G_N)| = 0.00135 <= 0.0417 (ratio 30.8)
+   [ok]     real y = 5  N = 11: |G0 - G_N| = 9.53e-6 <= 0.000318 (ratio 33.4);  |y d/dy(G0 - G_N)| = 0.000117 <= 0.00543 (ratio 46.4)
+   [ok]     real y = 6  N = 11: |G0 - G_N| = 9.66e-7 <= 4.69e-5 (ratio 48.6);  |y d/dy(G0 - G_N)| = 1.23e-5 <= 0.00103 (ratio 83.9)
+   [ok]     real y = 6  N = 16: |G0 - G_N| = 1.67e-7 <= 4.93e-6 (ratio 29.6);  |y d/dy(G0 - G_N)| = 3.22e-6 <= 0.000109 (ratio 33.7)
+   [ok]     real y = 8  N = 11: |G0 - G_N| = 2.67e-8 <= 2.29e-6 (ratio 85.9);  |y d/dy(G0 - G_N)| = 3.23e-7 <= 7.61e-5 (ratio 235.0)
+   [ok]     real y = 8  N = 16: |G0 - G_N| = 4.94e-10 <= 5.7e-8 (ratio 115.0);  |y d/dy(G0 - G_N)| = 9.76e-9 <= 1.9e-6 (ratio 194.0)
+   [ok]     real y = 8  N = 20: |G0 - G_N| = 3.64e-10 <= 9.32e-9 (ratio 25.6);  |y d/dy(G0 - G_N)| = 8.04e-9 <= 3.1e-7 (ratio 38.5)
+   (3.8 s)
+  C = (0.5 - 0.55j)
+   largest difference of G between the two step sizes: 5.27e-42
+   [ok]     ray |y|=8  N = 11: |G0 - G_N| = 2.07e-8 <= 2.29e-6 (ratio 110.0);  |y d/dy(G0 - G_N)| = 2.38e-7 <= 7.61e-5 (ratio 320.0)
+   [ok]     ray |y|=8  N = 16: |G0 - G_N| = 1.84e-10 <= 5.7e-8 (ratio 310.0);  |y d/dy(G0 - G_N)| = 2.91e-9 <= 1.9e-6 (ratio 651.0)
+   [ok]     ray |y|=8  N = 20: |G0 - G_N| = 1.95e-10 <= 9.32e-9 (ratio 47.7);  |y d/dy(G0 - G_N)| = 3.95e-9 <= 3.1e-7 (ratio 78.4)
+   [ok]     ray |y|=6  N = 11: |G0 - G_N| = 5.44e-7 <= 4.69e-5 (ratio 86.3);  |y d/dy(G0 - G_N)| = 6.1e-6 <= 0.00103 (ratio 169.0)
+   [ok]     ray |y|=6  N = 16: |G0 - G_N| = 1.93e-8 <= 4.93e-6 (ratio 255.0);  |y d/dy(G0 - G_N)| = 3.26e-7 <= 0.000109 (ratio 334.0)
+   [ok]     ray |y|=5  N = 11: |G0 - G_N| = 4.14e-6 <= 0.000318 (ratio 77.0);  |y d/dy(G0 - G_N)| = 4.56e-5 <= 0.00543 (ratio 119.0)
+   [ok]     ray |y|=3.9  N = 11: |G0 - G_N| = 6.22e-5 <= 0.00433 (ratio 69.5);  |y d/dy(G0 - G_N)| = 0.000672 <= 0.0525 (ratio 78.1)
+   [ok]     |y|=3.9, arg = pi/3+0.2  N = 11: |G0 - G_N| = 6.76e-5 <= 0.00433 (ratio 64.0);  |y d/dy(G0 - G_N)| = 0.000731 <= 0.0525 (ratio 71.9)
+   [ok]     |y|=3.9, arg = pi/6  N = 11: |G0 - G_N| = 5.85e-5 <= 0.00433 (ratio 74.0);  |y d/dy(G0 - G_N)| = 0.000607 <= 0.0525 (ratio 86.6)
+   [ok]     real y = 3.9  N = 11: |G0 - G_N| = 0.000107 <= 0.00433 (ratio 40.6);  |y d/dy(G0 - G_N)| = 0.00104 <= 0.0525 (ratio 50.5)
+   [ok]     y = 3.93 exp(-0.08i)  N = 11: |G0 - G_N| = 0.00013 <= 0.00418 (ratio 32.2);  |y d/dy(G0 - G_N)| = 0.00132 <= 0.0513 (ratio 38.8)
+   [ok]     real y = 4  N = 11: |G0 - G_N| = 8.39e-5 <= 0.00332 (ratio 39.5);  |y d/dy(G0 - G_N)| = 0.000839 <= 0.0417 (ratio 49.6)
+   [ok]     real y = 5  N = 11: |G0 - G_N| = 8.01e-6 <= 0.000318 (ratio 39.8);  |y d/dy(G0 - G_N)| = 9.35e-5 <= 0.00543 (ratio 58.1)
+   [ok]     real y = 6  N = 11: |G0 - G_N| = 9.12e-7 <= 4.69e-5 (ratio 51.5);  |y d/dy(G0 - G_N)| = 1.13e-5 <= 0.00103 (ratio 91.7)
+   [ok]     real y = 6  N = 16: |G0 - G_N| = 7.53e-8 <= 4.93e-6 (ratio 65.5);  |y d/dy(G0 - G_N)| = 1.53e-6 <= 0.000109 (ratio 70.8)
+   [ok]     real y = 8  N = 11: |G0 - G_N| = 2.66e-8 <= 2.29e-6 (ratio 86.0);  |y d/dy(G0 - G_N)| = 3.22e-7 <= 7.61e-5 (ratio 236.0)
+   [ok]     real y = 8  N = 16: |G0 - G_N| = 4.11e-10 <= 5.7e-8 (ratio 139.0);  |y d/dy(G0 - G_N)| = 7.3e-9 <= 1.9e-6 (ratio 260.0)
+   [ok]     real y = 8  N = 20: |G0 - G_N| = 3.45e-10 <= 9.32e-9 (ratio 27.0);  |y d/dy(G0 - G_N)| = 7.47e-9 <= 3.1e-7 (ratio 41.5)
+   (3.9 s)
+total 101.8 s
+SANITY CHECK: all comparisons consistent with the bounds (uncertified floating-point evidence)

@@ -1,0 +1,4 @@
+st_cover2: R1=4 R0=14 N=75 (least term about 4.49e-24, float) rho=1e-3 rC=1/40 m=4 | prec=192 n=40 vth=0.35 mode=mono | cover [0, 1/32]
+  retry [0, 1/32]: Re G > 0 not certified on the disc at s=[2.6342103 +/- 4.93e-8] + [1.0471976 +/- 4.89e-8]j (segment ray)
+  retry [0, 1/64]: no a priori enclosure at s=[2.6207819 +/- 8.58e-10] + [1.0471976 +/- 4.89e-8]j (segment ray, step 18)
+ABORT: interval [0, 1/64] not certified at the minimum width

@@ -1,0 +1,86 @@
+{
+ "title": "Saffman–Taylor finger selection: the Stokes multiplier has exactly one zero on 0 ≤ C ≤ 1, and the zero is simple",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p>Research candidate, not peer reviewed. A viscous finger in a Hele-Shaw channel has, at vanishing surface tension, a continuous family of possible widths. At small surface tension, selection theory predicts that only a discrete set survives, fixed by the zeros of a Stokes multiplier. The rigorous selection theorem of Xie and Tanveer (Arch. Ration. Mech. Anal. 166 (2003) 219–286) reduces the question to the zeros of the Stokes multiplier S̃(a) of Combescot's inner equation y(yG′)′ + G⁻² = y² + C, a = 2^(1/3) C, and takes from numerical computation the hypothesis that S̃ has a discrete set of zeros aₙ with S̃′(aₙ) ≠ 0. This release proves, for 0 ≤ C ≤ 1, that the Stokes multiplier has exactly one zero C₀, that C₀ ∈ (13686713/2^24, 13686783/2^24) = (0.8157916…, 0.8157958…), and that dS/dC(C₀) &gt; 0. Equivalently S̃ has exactly one zero a₀ in [0, 2^(1/3)], with 1.027833092961 &lt; a₀ &lt; 1.027838349763, and it is simple. The proof has two parts: a quantitative sector lemma with explicit constants, proved by a contraction in a weighted norm, and a validated integration in ball arithmetic of the equation and its derivative in C, from the edge of the lemma's sector to the real point y = 4. The result supplies the Stokes-multiplier hypothesis of Theorem 1.11(1) of the 2003 paper for the branch with leading coefficient a₀, and its nonvanishing hypothesis in Theorem 1.11(2) for the other a in [0, 2^(1/3)]; every remaining hypothesis and every resulting existence or nonexistence conclusion remain those of that paper. Not claimed: anything for C outside [0, 1], including the higher zeros quoted in the 2003 paper; any bound on how small the surface tension must be; any other step of the 2003 paper; priority. The bundle reruns every computation (quick mode about one CPU-minute, full mode about six CPU-minutes on one thread of the reference machine) and compares every output line with reference outputs. The work is AI-assisted and internally checked through AI-model passes, which are not independent human checks; it is not peer reviewed and not formalised in a proof assistant.</p><p><strong>Author and licence.</strong> Author: Anonymous. Everything except the licence texts, programs included: CC0-1.0. The fonts embedded in the PDF keep their own licences (licences/FONTS.txt). Cited works keep their own rights; none is included.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "keywords": [
+  "Saffman-Taylor finger",
+  "viscous fingering",
+  "Hele-Shaw cell",
+  "selection theory",
+  "Stokes multiplier",
+  "exponential asymptotics",
+  "inner equation",
+  "computer-assisted proof",
+  "ball arithmetic",
+  "validated numerics"
+ ],
+ "notes": "Everything except the licence texts, programs included: CC0-1.0. Embedded fonts keep their own licences (see LICENSE and licences/). Cited works keep their own rights.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/saffman-taylor-selection-simple-zero/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/saffman-taylor-selection-simple-zero/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1007/s00205-002-0235-4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00332-022-09882-x",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.3934/dcds.2024086",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1098/rspa.2004.1310",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1098/rspa.1958.0085",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2206.13840",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2312.13138",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/math/0608316",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2612.22766",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ],
+ "publication_date": "2026-12-25",
+ "doi": "10.5281/zenodo.25627816"
+}

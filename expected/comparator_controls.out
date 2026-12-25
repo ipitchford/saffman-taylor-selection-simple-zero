@@ -1,0 +1,10 @@
+NC1_threshold_last_digit         rejected   as required
+NC2_bracket_end_point            rejected   as required
+NC3_inequality_reversed          rejected   as required
+NC4_run_parameter                rejected   as required
+NC5_lemma_constant_last_digit    rejected   as required
+NC6_lemma_threshold              rejected   as required
+NC7_verdict                      rejected   as required
+PC1_cpu_time_only                accepted   as required
+NC8_line_dropped                 rejected   as required
+comparator controls: 0 not as required

@@ -1,0 +1,10 @@
+lemma_constants.py   python-flint arb, prec 256 bits
+printed bounds are rounded outwards (upper bounds up, lower bounds down): a 6-digit upper bound is the value
+held by the script times (1 + 1e-5), rounded to 6 digits; the unpadded main-set values follow the main set
+series g_1..g_180 computed exactly in Q[C];  r_C = 1/20 (disc |C - 1/2| <= 11/20), tau = tan(beta1) = 1/8, gamma = 3/10
+first coefficients: g1..g7 = 1, 0, (-1/2)*x, 1/2, 3/8*x^2, (-3)*x, (-5/16)*x^3 + 35/8
+
+== A1 main set (region Omega(rho1), all C in the disc) ==
+NEGATIVE-CONTROL RUN with R1 = 37/10 (not the lemma's parameter set)
+   [FAIL] A1 main set: Pmax < 1, mu > 0, (H3), (H4) lam < 1, q > 1   [R1 = 37/10, N = 11]
+FAILED

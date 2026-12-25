@@ -1,0 +1,336 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 25 December 2026 for 0.1.0-candidate from the paper, the prior-art screen of 25 December 2026 (08:51-09:20 UTC), the reading of primary sources (09:19:47-09:32:55 UTC), the selection-phase search of the same day (03:26:07-03:56:16 UTC), the review record of the same day and the publisher's re-screen before release (10:54:56-11:02:30 UTC). It records scrutiny performed; it is not a proof of novelty and not scientific validation.",
+ "contributionMap": [
+  {
+   "claim": "Main Theorem: for real C in [0, 1] the Stokes multiplier S(C) of y(yG')' + G^-2 = y^2 + C has exactly one zero C0, with 13686713/2^24 < C0 < 13686783/2^24; S < 0 on [0, C0), S > 0 on (C0, 1], and dS/dC(C0) > 0. Equivalently the multiplier of the 2003 paper has exactly one zero a0 in [0, 2^(1/3)], 1.027833092961 < a0 < 1.027838349763, and it is simple",
+   "unit": "statement",
+   "paperLocation": "Section 2, Table 1 (R5); Section 5, Main Theorem and its proof (Section 5.3)",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "selection-phase search, 03:26:07-03:56:16 UTC: OpenAlex citing lists of the seed papers, GitHub issues and code, Stack Exchange, zbMATH Open, Crossref, Semantic Scholar and the Internet Archive copy of the 2004 report",
+     "query": "zeros of the Stokes multiplier of Combescot's inner equation y(yG')' + G^-2 = y^2 + C; their number, simplicity or certification; rigorous or computer-assisted treatments of Saffman-Taylor finger selection"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen 08:51:47-09:20 UTC: OpenAlex lists of works citing Xie-Tanveer 2003 (33), Tanveer-Xie 2003 (36) and Rosenblatt 2013 (1), union 45, and the Semantic Scholar citation lists (4 more works); 25 citing works obtained and every one scanned for 12 terms (Stokes constant/multiplier, simple zero, rigorous, computer-assisted, interval, Combescot, 0.81, 1.027, 1.0278, Saffman, selection) with hits read in context; 22 closed works checked through the OpenAlex index of complete texts and their abstracts; GitHub issues and pull requests (1498 items), eight claim trackers, the Left to Solve site, Zenodo and OpenAlex works since 1 November 2026",
+     "query": "a proof, count, enclosure or computer-assisted treatment of the zero near C = 0.8158 (a = 1.0278); Theorem 1.11 of Xie-Tanveer 2003 without its Stokes-multiplier hypothesis"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "reading of primary sources, 09:19:47-09:32:55 UTC (sourcesReadInFull)",
+     "query": "what the 2003 paper assumes; what the 2004 report and the 2013 thesis state about the zero and how; the fixed-point and computer-assisted methods of the inner-equation literature"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "publisher's re-screen before release, 10:54:56-11:02:30 UTC (see rescreen)",
+     "query": "works citing Xie-Tanveer 2003, Costin-Costin-Kohut 2004, Baroncini-Garcia-Garcia-Juarez 2026, Baldoma-Capinski-Guardia-Seara 2023 or Combescot et al. 1988 that appeared after 09:32:55 UTC; the arXiv listings of physics.flu-dyn, math.CA, math.AP, math.DS, math-ph and nlin.PS; GitHub and Zenodo claims since 09:00 UTC"
+    }
+   ],
+   "closestPriorWork": "Liu-Tanveer 2004 (Theorem 1 states a zero for C between 0.81 and 0.82) and Rosenblatt 2013 (Lemma 4.3.4 states a zero for some C in [0.65, 1]); neither states that the zero is the only one or that it is simple. Xie-Tanveer 2003 takes the zeros and their simplicity from the numerical computations it cites",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "The certified enclosure of the zero: C0 in (13686713/2^24, 13686783/2^24), a bracket of width 4.2e-6, and the outward-rounded bracket for a0 = 2^(1/3) C0",
+   "unit": "object",
+   "paperLocation": "Abstract; Section 5, Main Theorem; expected/cover_main.out and expected/bracket_in_a.out",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "selection-phase search, 03:26:07-03:56:16 UTC: OpenAlex citing lists of the seed papers, GitHub issues and code, Stack Exchange, zbMATH Open, Crossref, Semantic Scholar and the Internet Archive copy of the 2004 report",
+     "query": "zeros of the Stokes multiplier of Combescot's inner equation y(yG')' + G^-2 = y^2 + C; their number, simplicity or certification; rigorous or computer-assisted treatments of Saffman-Taylor finger selection"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen 08:51:47-09:20 UTC: OpenAlex lists of works citing Xie-Tanveer 2003 (33), Tanveer-Xie 2003 (36) and Rosenblatt 2013 (1), union 45, and the Semantic Scholar citation lists (4 more works); 25 citing works obtained and every one scanned for 12 terms (Stokes constant/multiplier, simple zero, rigorous, computer-assisted, interval, Combescot, 0.81, 1.027, 1.0278, Saffman, selection) with hits read in context; 22 closed works checked through the OpenAlex index of complete texts and their abstracts; GitHub issues and pull requests (1498 items), eight claim trackers, the Left to Solve site, Zenodo and OpenAlex works since 1 November 2026",
+     "query": "a proof, count, enclosure or computer-assisted treatment of the zero near C = 0.8158 (a = 1.0278); Theorem 1.11 of Xie-Tanveer 2003 without its Stokes-multiplier hypothesis"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "publisher's re-screen before release, 10:54:56-11:02:30 UTC (see rescreen)",
+     "query": "works citing Xie-Tanveer 2003, Costin-Costin-Kohut 2004, Baroncini-Garcia-Garcia-Juarez 2026, Baldoma-Capinski-Guardia-Seara 2023 or Combescot et al. 1988 that appeared after 09:32:55 UTC; the arXiv listings of physics.flu-dyn, math.CA, math.AP, math.DS, math-ph and nlin.PS; GitHub and Zenodo claims since 09:00 UTC"
+    }
+   ],
+   "closestPriorWork": "numerical values a = 1.0278 (Combescot et al., as quoted by Xie-Tanveer 2003) and C = 0.8158 (Remark 1 of Liu-Tanveer 2004); no certified enclosure was found",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "The result supplies the Stokes-multiplier hypothesis of Theorem 1.11(1) (and Theorem 4.22) of Xie-Tanveer 2003 for the branch with leading coefficient a0, and its nonvanishing hypothesis in Theorem 1.11(2) for the other a in [0, 2^(1/3)]; every remaining hypothesis and every resulting conclusion remain those of that paper",
+   "unit": "statement",
+   "paperLocation": "Section 6; Table 1 (R6)",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "screen 08:51:47-09:20 UTC: OpenAlex lists of works citing Xie-Tanveer 2003 (33), Tanveer-Xie 2003 (36) and Rosenblatt 2013 (1), union 45, and the Semantic Scholar citation lists (4 more works); 25 citing works obtained and every one scanned for 12 terms (Stokes constant/multiplier, simple zero, rigorous, computer-assisted, interval, Combescot, 0.81, 1.027, 1.0278, Saffman, selection) with hits read in context; 22 closed works checked through the OpenAlex index of complete texts and their abstracts; GitHub issues and pull requests (1498 items), eight claim trackers, the Left to Solve site, Zenodo and OpenAlex works since 1 November 2026",
+     "query": "a proof, count, enclosure or computer-assisted treatment of the zero near C = 0.8158 (a = 1.0278); Theorem 1.11 of Xie-Tanveer 2003 without its Stokes-multiplier hypothesis"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "reading of primary sources, 09:19:47-09:32:55 UTC (sourcesReadInFull)",
+     "query": "what the 2003 paper assumes; what the 2004 report and the 2013 thesis state about the zero and how; the fixed-point and computer-assisted methods of the inner-equation literature"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "publisher's re-screen before release, 10:54:56-11:02:30 UTC (see rescreen)",
+     "query": "works citing Xie-Tanveer 2003, Costin-Costin-Kohut 2004, Baroncini-Garcia-Garcia-Juarez 2026, Baldoma-Capinski-Guardia-Seara 2023 or Combescot et al. 1988 that appeared after 09:32:55 UTC; the arXiv listings of physics.flu-dyn, math.CA, math.AP, math.DS, math-ph and nlin.PS; GitHub and Zenodo claims since 09:00 UTC"
+    }
+   ],
+   "closestPriorWork": "Xie-Tanveer 2003, p. 11 and Theorems 1.11 and 4.22, which assume the hypothesis; Xie 2018 (arXiv 1610.00076) keeps an assumption of the same type for its kinetic-undercooling equation and defers a confirmation to later work; Baroncini-Garcia-Garcia-Juarez 2026 describe the finger results as conditional on the selection parameter",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "A quantitative sector lemma for the decaying solution G0 with explicit constants, proved by a contraction in a weighted norm: existence, uniqueness in an integrable class, analyticity in C on |C - 1/2| < 11/20, the bound |G0 - G11| <= 7310 |y|^-10.5 and start enclosures at y0 = 14 e^(i pi/3)",
+   "unit": "method",
+   "paperLocation": "Section 4 (Theorems 1, 2 and 4); Appendix B; code/lemma/lemma_constants.py",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "selection-phase search, 03:26:07-03:56:16 UTC: OpenAlex citing lists of the seed papers, GitHub issues and code, Stack Exchange, zbMATH Open, Crossref, Semantic Scholar and the Internet Archive copy of the 2004 report",
+     "query": "zeros of the Stokes multiplier of Combescot's inner equation y(yG')' + G^-2 = y^2 + C; their number, simplicity or certification; rigorous or computer-assisted treatments of Saffman-Taylor finger selection"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen 08:51:47-09:20 UTC: OpenAlex lists of works citing Xie-Tanveer 2003 (33), Tanveer-Xie 2003 (36) and Rosenblatt 2013 (1), union 45, and the Semantic Scholar citation lists (4 more works); 25 citing works obtained and every one scanned for 12 terms (Stokes constant/multiplier, simple zero, rigorous, computer-assisted, interval, Combescot, 0.81, 1.027, 1.0278, Saffman, selection) with hits read in context; 22 closed works checked through the OpenAlex index of complete texts and their abstracts; GitHub issues and pull requests (1498 items), eight claim trackers, the Left to Solve site, Zenodo and OpenAlex works since 1 November 2026",
+     "query": "a proof, count, enclosure or computer-assisted treatment of the zero near C = 0.8158 (a = 1.0278); Theorem 1.11 of Xie-Tanveer 2003 without its Stokes-multiplier hypothesis"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "reading of primary sources, 09:19:47-09:32:55 UTC (sourcesReadInFull)",
+     "query": "what the 2003 paper assumes; what the 2004 report and the 2013 thesis state about the zero and how; the fixed-point and computer-assisted methods of the inner-equation literature"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "publisher's re-screen before release, 10:54:56-11:02:30 UTC (see rescreen)",
+     "query": "works citing Xie-Tanveer 2003, Costin-Costin-Kohut 2004, Baroncini-Garcia-Garcia-Juarez 2026, Baldoma-Capinski-Guardia-Seara 2023 or Combescot et al. 1988 that appeared after 09:32:55 UTC; the arXiv listings of physics.flu-dyn, math.CA, math.AP, math.DS, math-ph and nlin.PS; GitHub and Zenodo claims since 09:00 UTC"
+    }
+   ],
+   "closestPriorWork": "Baldoma-Capinski-Guardia-Seara 2023 and Baldoma-Capinski-Giralt-Guardia 2025 (explicit fixed-point constants for the solutions of other inner equations far out, then a computer-assisted evaluation of a parameter-free Stokes constant); Costin-Costin-Kohut 2004 (inductive bounds for the parameter-free equation 2v'' - t + v^-2 = 0)",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "A validated integration in ball arithmetic of the equation and its C-derivative (a Taylor jet in C) from the edge of the lemma's sector to the real point y = 4, deciding three sign conditions there that give the count of zeros on [0, 1] and the sign of dS/dC at the zero",
+   "unit": "method",
+   "paperLocation": "Section 5.2; code/integration/st_cert2.py and st_cover2.py",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "selection-phase search, 03:26:07-03:56:16 UTC: OpenAlex citing lists of the seed papers, GitHub issues and code, Stack Exchange, zbMATH Open, Crossref, Semantic Scholar and the Internet Archive copy of the 2004 report",
+     "query": "zeros of the Stokes multiplier of Combescot's inner equation y(yG')' + G^-2 = y^2 + C; their number, simplicity or certification; rigorous or computer-assisted treatments of Saffman-Taylor finger selection"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "screen 08:51:47-09:20 UTC: OpenAlex lists of works citing Xie-Tanveer 2003 (33), Tanveer-Xie 2003 (36) and Rosenblatt 2013 (1), union 45, and the Semantic Scholar citation lists (4 more works); 25 citing works obtained and every one scanned for 12 terms (Stokes constant/multiplier, simple zero, rigorous, computer-assisted, interval, Combescot, 0.81, 1.027, 1.0278, Saffman, selection) with hits read in context; 22 closed works checked through the OpenAlex index of complete texts and their abstracts; GitHub issues and pull requests (1498 items), eight claim trackers, the Left to Solve site, Zenodo and OpenAlex works since 1 November 2026",
+     "query": "a proof, count, enclosure or computer-assisted treatment of the zero near C = 0.8158 (a = 1.0278); Theorem 1.11 of Xie-Tanveer 2003 without its Stokes-multiplier hypothesis"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "reading of primary sources, 09:19:47-09:32:55 UTC (sourcesReadInFull)",
+     "query": "what the 2003 paper assumes; what the 2004 report and the 2013 thesis state about the zero and how; the fixed-point and computer-assisted methods of the inner-equation literature"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "publisher's re-screen before release, 10:54:56-11:02:30 UTC (see rescreen)",
+     "query": "works citing Xie-Tanveer 2003, Costin-Costin-Kohut 2004, Baroncini-Garcia-Garcia-Juarez 2026, Baldoma-Capinski-Guardia-Seara 2023 or Combescot et al. 1988 that appeared after 09:32:55 UTC; the arXiv listings of physics.flu-dyn, math.CA, math.AP, math.DS, math-ph and nlin.PS; GitHub and Zenodo claims since 09:00 UTC"
+    }
+   ],
+   "closestPriorWork": "Baldoma-Capinski-Giralt-Guardia 2025 (an interval integrator from the fixed-point region to a section, for one parameter-free constant); the coefficient-asymptotics approach of Liu-Tanveer 2004 and Rosenblatt 2013 for the same equation, which states existence of a zero only",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "The real-axis criterion: for real C and real y >= 3.9, Im G0(y; C) = S(C) d1(y; C)/y with d1 > 0, S analytic in C, and at a zero C0 of S the sign of Im dG0/dC(y; C0) is the sign of S'(C0)",
+   "unit": "proof",
+   "paperLocation": "Section 4.6 (Theorems 5 and 6); Table 1 (R4)",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "screen 08:51:47-09:20 UTC: OpenAlex lists of works citing Xie-Tanveer 2003 (33), Tanveer-Xie 2003 (36) and Rosenblatt 2013 (1), union 45, and the Semantic Scholar citation lists (4 more works); 25 citing works obtained and every one scanned for 12 terms (Stokes constant/multiplier, simple zero, rigorous, computer-assisted, interval, Combescot, 0.81, 1.027, 1.0278, Saffman, selection) with hits read in context; 22 closed works checked through the OpenAlex index of complete texts and their abstracts; GitHub issues and pull requests (1498 items), eight claim trackers, the Left to Solve site, Zenodo and OpenAlex works since 1 November 2026",
+     "query": "a proof, count, enclosure or computer-assisted treatment of the zero near C = 0.8158 (a = 1.0278); Theorem 1.11 of Xie-Tanveer 2003 without its Stokes-multiplier hypothesis"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "reading of primary sources, 09:19:47-09:32:55 UTC (sourcesReadInFull)",
+     "query": "what the 2003 paper assumes; what the 2004 report and the 2013 thesis state about the zero and how; the fixed-point and computer-assisted methods of the inner-equation literature"
+    }
+   ],
+   "closestPriorWork": "Xie-Tanveer 2003, Theorem 4.9 (Im psi0 = S(a) eta^(1/6) e^(-eta)(1 + o(1))) and relation (4.43) in the proof of Theorem 4.22",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "Identification: G0 is the solution of Theorem 4.2 of Xie-Tanveer 2003, read through its (4.16); the dictionary of Appendix A between the printed formulas of that paper and the equation, with four printed formulas that differ from what its (1.20) and (1.26) give",
+   "unit": "identification",
+   "paperLocation": "Section 4 (Theorem 3); Appendix A",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "reading of primary sources, 09:19:47-09:32:55 UTC (sourcesReadInFull)",
+     "query": "what the 2003 paper assumes; what the 2004 report and the 2013 thesis state about the zero and how; the fixed-point and computer-assisted methods of the inner-equation literature"
+    }
+   ],
+   "closestPriorWork": "Xie-Tanveer 2003, Lemma 4.6 and Theorem 4.2 (used as stated; author copy)",
+   "verdict": "known-cited"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "X. Xie, S. Tanveer, Rigorous results in steady finger selection in viscous fingering, Arch. Ration. Mech. Anal. 166 (2003) 219-286, doi:10.1007/s00205-002-0235-4 (author copy from the second author's web page)",
+   "usedFor": "the equation (1.20) and parameter (1.23); the hypothesis on p. 11; Theorems 1.11, 4.2, 4.9, 4.18 and 4.22, Lemmas 4.6 and 4.21; the dictionary of Appendix A",
+   "readWhat": "the abstract; Section 1.3 (pp. 10-13); Sections 4.1-4.2 (pp. 48-53); Section 4.3 from Theorem 4.18 to the proof of Theorem 1.11 (pp. 57-59). Sections 2 and 3 and the appendices were not read; the journal version was not compared",
+   "evidenceLocator": "https://doi.org/10.1007/s00205-002-0235-4",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "X. Liu, S. Tanveer, Rigorous error bounds for computed Saffman-Taylor finger widths, 19 October 2004, pp. 36-42 of the report of the VIGRE Working Group on Exponential Asymptotics, The Ohio State University",
+   "usedFor": "Section 7: what the report states (a zero for C between 0.81 and 0.82) and the figures it prints",
+   "readWhat": "the report, pp. 36-42, read in full from page images of the Internet Archive copy (snapshots of 2 September 2006 and 30 August 2008)",
+   "evidenceLocator": "http://www.math.ohio-state.edu/vigre/pdf/report-activity-58.pdf (Internet Archive copy)",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "H. Rosenblatt, PhD thesis, The Ohio State University, 2013, OhioLINK ETD osu1373987953, Chapter 4",
+   "usedFor": "Section 7: what Lemma 4.3.4 and Remark 4.2.5 state",
+   "readWhat": "the opening of Chapter 4 and Sections 4.1, 4.2.1-4.2.2 (pp. 89-94) with Remark 4.2.5; the opening of the proof of Lemma 4.2.3 (p. 105); the start of Section 4.3; Section 4.3 from (4.41) to the end of the proof of Lemma 4.3.4 (pp. 108-110); the conclusion (pp. 112-113)",
+   "evidenceLocator": "https://etd.ohiolink.edu/ (OhioLINK ETD osu1373987953)",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "O. Costin, R. D. Costin, M. Kohut, Rigorous bounds of Stokes constants for some nonlinear ordinary differential equations at rank-one irregular singularities, Proc. R. Soc. A 460 (2004) 3631-3641, doi:10.1098/rspa.2004.1310; arXiv:math/0608316",
+   "usedFor": "Section 7: the parameter-free equation 2v'' - t + v^-2 = 0 and its nonvanishing Stokes constants",
+   "readWhat": "the arXiv version, read in full (10 pages)",
+   "evidenceLocator": "https://arxiv.org/abs/math/0608316",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "I. Baldoma, M. J. Capinski, M. Guardia, T. M. Seara, Breakdown of heteroclinic connections in the analytic Hopf-zero singularity: rigorous computation of the Stokes constant, J. Nonlinear Sci. 33 (2023) 28, doi:10.1007/s00332-022-09882-x; arXiv:2206.13840",
+   "usedFor": "Section 7: the method (fixed-point constants far out, then a computer-assisted evaluation)",
+   "readWhat": "the abstract, the contents and Section 2.1 (the scheme of the method)",
+   "evidenceLocator": "https://arxiv.org/abs/2206.13840",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "I. Baldoma, M. J. Capinski, M. Giralt, M. Guardia, Breakdown of homoclinic orbits to L3: nonvanishing of the Stokes constant, Discrete Contin. Dyn. Syst. 45(1) (2025) 56-88, doi:10.3934/dcds.2024086; arXiv:2312.13138",
+   "usedFor": "Section 7: the method (fixed-point bounds, then an interval integrator to a section)",
+   "readWhat": "the abstract, the contents and the passages on the fixed-point bounds and the integration (arXiv v2, lines 1820-2060 of its text)",
+   "evidenceLocator": "https://arxiv.org/abs/2312.13138v2",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "V. Baroncini, C. Garcia, E. Garcia-Juarez, Nontrivial Muskat traveling bubbles, arXiv:2612.22766v2 (21 December 2026)",
+   "usedFor": "Section 7: its description of the finger results as conditional on the selection parameter, and its remark on interval arithmetic for its own equation",
+   "readWhat": "the abstract; the statements of Section 1 (text lines 253-310 and 462-506); the remark at line 4036; reference entries 70-71",
+   "evidenceLocator": "https://arxiv.org/abs/2612.22766v2",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "X. Xie, steady fingers with kinetic undercooling, arXiv:1610.00076",
+   "usedFor": "background: an assumption of the same type for another inner equation (not cited in the paper)",
+   "readWhat": "lines 376-388 of its text, on the Stokes constants and Theorem 1.12, and the 12-term screen of the whole text",
+   "evidenceLocator": "https://arxiv.org/abs/1610.00076",
+   "date": "2026-12-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "only 0 <= C <= 1 (0 <= a <= 2^(1/3)) is treated; the higher zeros a = 3.7168 and 7.0934 quoted in the 2003 paper (C about 2.950 and 5.630) lie outside the lemma's disc, which ends at C = 1.05",
+   "closingQuestion": "Can the lemma's disc and the integration be extended to C up to 6?",
+   "triedOrSearched": "not attempted; the constants of the lemma depend on the disc |C - 1/2| < 11/20 and on R1 = 3.9, and a larger C needs a new lemma disc, larger radii and longer integrations",
+   "estimatedCost": "days (new lemma constants for a larger disc, then new integrations and replays)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as a limitation in the abstract, Section 6, Section 9 and the README; the release claims only 0 <= C <= 1"
+  },
+  {
+   "limitation": "the consequence for the 2003 selection theorem is conditional: Theorems 2.53, 4.9, 4.18, 4.22 and 1.11 and Lemma 4.21 of that paper are used as stated, with all their hypotheses",
+   "closingQuestion": "Can the remaining hypotheses and steps of the 2003 paper be checked here?",
+   "triedOrSearched": "the parts of the 2003 paper listed in sourcesReadInFull were read; its Sections 2 and 3 were not; the screen found no later account of its proofs",
+   "estimatedCost": "research (a check of a 68-page analytic paper)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 6, in the Trusted inputs and in the README: the release supplies one hypothesis and claims nothing about the others"
+  },
+  {
+   "limitation": "no bound is supplied for how small the surface tension must be for the 2003 theorem to apply",
+   "closingQuestion": "Can the constants of the 2003 paper be made explicit?",
+   "triedOrSearched": "the 2003 paper states its results for sufficiently small parameters and a sufficiently large but unspecified rho0; no explicit version was found in the screen",
+   "estimatedCost": "research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 6 and in the README"
+  },
+  {
+   "limitation": "the identification with the solution of the 2003 paper uses the existence statement of its Lemma 4.6; uniqueness is proved in the integrable class of Theorem 2, not in the class 'psi -> 0 without rate' of its Theorem 4.2",
+   "closingQuestion": "Can Lemma 4.6 be re-proved here, or uniqueness be proved in the wider class?",
+   "triedOrSearched": "the 2003 paper's Section 4.1 was read; a re-proof was not attempted",
+   "estimatedCost": "more than 2 hours (a re-proof of the far-field existence lemma in the 2003 paper's region R1, or a uniqueness argument without a decay rate)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "named as a trusted input on the page and in Section 9"
+  },
+  {
+   "limitation": "the proof is computer-assisted: the code is not formally verified, Arb's elementary functions are assumed correct, and the lemma's constants and the validated integration each have one ball-arithmetic implementation",
+   "closingQuestion": "Would a second, independently written rigorous implementation or a formal proof remove this dependence?",
+   "triedOrSearched": "the lemma's constants are checked by a separately written floating-point program (193 comparisons); the integration is tested against a separately written floating-point integrator (367 comparisons) and by 12 refusal tests; 20 properties of python-flint are tested by a bundled script",
+   "estimatedCost": "days for a second rigorous implementation; weeks or more for a formal proof",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 9, in the implementation status on the page and in the README"
+  },
+  {
+   "limitation": "the author copy of the 2003 paper was used; its page and equation numbers, and the four printed-formula differences of Appendix A, refer to that copy",
+   "closingQuestion": "Does the journal version print the same formulas?",
+   "triedOrSearched": "OpenAlex lists the journal version as closed; no open copy of it was found",
+   "estimatedCost": "under an hour with a subscription copy, which is not held",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "a paid subscription is needed; the paper says which copy was used and that the journal version was not compared"
+  },
+  {
+   "limitation": "numerical values from Combescot et al. (1986, 1988), Tanveer (1987), Dorsey and Martin (1987) and Chapman (1999) are quoted as the 2003 paper quotes them",
+   "closingQuestion": "Does any proof step depend on these values?",
+   "triedOrSearched": "checked in the paper: none of them is used in a proof; they appear only as context and in the comparison",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED"
+  },
+  {
+   "limitation": "the work is AI-assisted, not peer reviewed and not formalised",
+   "closingQuestion": "Can independent human review be obtained before release?",
+   "triedOrSearched": "internal AI-model passes only, recorded in the review field",
+   "estimatedCost": "outside the release process",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in the status line on the page, in STATUS.md and in the paper's Assurance statement"
+  }
+ ],
+ "review": {
+  "kind": "internal AI-model passes (not peer reviewed)",
+  "date": "2026-12-25",
+  "record": "Internal AI-model passes during the work, including line-by-line readings and adversarial reviews of the lemma and the integration code, and a final adversarial review of the whole paper with the lemma script on 25 December 2026 that raised 11 points; ten were applied, some in a modified form, and one, about the code, was found not to apply. The changes made in answer to that review were not reviewed again."
+ },
+ "rescreen": {
+  "by": "publisher (Stage A)",
+  "date": "2026-12-25",
+  "window": "after the prior-work phase, which ended at 09:32:55 UTC on 25 December 2026",
+  "ran": "10:54:56-11:02:30 UTC",
+  "outcome": "no overlap: nothing found proves, certifies or claims that the zero of the Stokes multiplier of Combescot's inner equation is unique or simple on any range, and nothing gives an enclosure of it",
+  "citers": "OpenAlex (HTTP 200): 33 works cite Xie-Tanveer 2003 (the same 33 as the screen's list), 6 Costin-Costin-Kohut 2004, 0 Baroncini-Garcia-Garcia-Juarez 2026, 8 Baldoma-Capinski-Guardia-Seara 2023 and 82 Combescot et al. 1988; no citing record was created after 24 December 2026. The one created on 24 December, a Zenodo note on the Stokes constant of small Klein-Gordon breathers, was downloaded complete and scanned: it concerns another inner equation and has no Saffman-Taylor, Hele-Shaw, finger, Combescot or Tanveer term. Semantic Scholar: 35 citers of Xie-Tanveer 2003, newest 2024; the next request answered HTTP 429 at 10:55:35 UTC and Semantic Scholar was not used further",
+  "listings": "No arXiv listing day was announced after 09:32:55 UTC (listing pages and the arXiv API read at 10:55-10:57 UTC). The listing of 25 December, announced before the window, was screened as the nearest set: the complete texts of physics.flu-dyn (12) and math.CA (13), and the titles and abstracts of math.AP (52), math.DS (27), math-ph (41) and nlin.PS (3), with the 24 December sets of physics.flu-dyn, math.DS and math-ph (103); every title or abstract hit (10) was read in its complete text. 35 PDFs, all HTTP 200 with %%EOF; none concerns finger selection",
+  "claims": "GitHub issues and pull requests updated since 09:00 UTC: 0 for Saffman-Taylor, Stokes multiplier, Combescot, 2612.22766 and viscous fingering; the hits for Stokes constant (3), Hele-Shaw (4), Tanveer (13) and finger width (35) are on other subjects (positive control Hele-Shaw without a date limit: 132). Zenodo records sorted by date, newest at the top, for Saffman, Stokes multiplier and Combescot: none on finger selection",
+  "notDone": "Semantic Scholar after the HTTP 429; complete texts of the math.AP, math.DS, math-ph and nlin.PS sets beyond the title and abstract hits"
+ },
+ "extensionScout": {
+  "by": "publisher, compiled from the frozen paper (Sections 6, 8 and 9) and the release brief: the extensions the package records as done or left open; no new work at release",
+  "date": "2026-12-25",
+  "proposals": [
+   "extend the lemma's disc and the integration to the higher zeros a = 3.7168 and 7.0934 (C about 2.950 and 5.630)",
+   "a second, independently written rigorous implementation of the validated integration",
+   "uniqueness of G0 in the class 'psi -> 0 without rate' of the 2003 paper's Theorem 4.2",
+   "explicit constants for the 2003 theorem (how small the surface tension must be)",
+   "a comparison with the journal version of the 2003 paper"
+  ],
+  "actions": [
+   "done in the release: uniqueness and simplicity on 0 <= C <= 1, a certified bracket of width 4.2e-6, the bracket in a, the sign of Im dG0/dC(4; C) on all of [0, 1], and consistency evidence (second path, variant run, 367 floating-point comparisons, 12 refusal tests)",
+   "left open and stated as such in the paper and the README: the higher zeros, a second rigorous implementation, the wider uniqueness class, explicit constants for the 2003 theorem and the journal-version comparison"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+# The versions of ENVIRONMENT.md. python-flint (Arb/FLINT ball arithmetic) is the only package that the quick and full
+# modes import; mpmath and SymPy are used by the floating-point checks of the extra mode. The figure mode also needs
+# matplotlib 3.10.8 (see ENVIRONMENT.md), which is not listed here.
+python-flint==0.9.0
+mpmath==1.3.0
+sympy==1.14.0

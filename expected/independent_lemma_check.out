@@ -1,0 +1,33 @@
+[ok]   g3 = -C/2, g4 = 1/2, g5 = 3C^2/8, g6 = -3C, g7 = 35/8 - 5C^3/16
+own values: P2 0.80171632  Pmax 0.052709817  M 14638.358  a 4752.2922  v 2.682389
+            Kf(q+1) 0.39076566  Kf(q+4/3) 0.38370661  Kf(2q) 0.3191157  lam1 0.53151332  F0 1857.0326  mu 0.93042068  n 1.6338489e-5  lam 0.68799911  kappa 1.0583015
+[ok]   own P2 <= printed bound 0.801724 and within 1e-4 relative of it  0.8017163215
+[ok]   own Pmax <= printed bound 0.0527103 and within 1e-4 relative of it  0.05270981733
+[ok]   own M <= printed bound 14638.5 and within 1e-4 relative of it  14638.35843
+[ok]   own a <= printed bound 4752.34 and within 1e-4 relative of it  4752.29216
+[ok]   own v <= printed bound 2.68242 and within 1e-4 relative of it  2.682388966
+[ok]   own Kf(q+1) <= printed bound 0.390770 and within 1e-4 relative of it  0.3907656646
+[ok]   own Kf(q+4/3) <= printed bound 0.383710 and within 1e-4 relative of it  0.383706608
+[ok]   own Kf(2q) <= printed bound 0.319119 and within 1e-4 relative of it  0.3191157043
+[ok]   own lam1 <= printed bound 0.531519 and within 1e-4 relative of it  0.5315133161
+[ok]   own F0 <= printed bound 1857.05 and within 1e-4 relative of it  1857.032604
+[ok]   own n <= printed bound 1.63386e-5 and within 1e-4 relative of it  1.633848889e-5
+[ok]   own lam <= printed bound 0.688004 and within 1e-4 relative of it  0.6879991146
+[ok]   own kappa <= printed bound 1.0584 and within 1e-4 relative of it  1.058301451
+[ok]   (H1) Pmax < 1, (H2) mu > 0  mu = 0.93042068
+[ok]   (H3) F0 + lam1 Me + n Me^2 <= Me  4777.075851 <= 4788.87
+[ok]   (H4) lam < 1
+[ok]   own Me (same selection rule, k = 19) <= printed 4788.87  4788.81852
+[ok]   own Me (3/(2 sqrt 2))^q <= 6953.70 and, with the factor (1+tau^2)^(q/2), <= 7310  6953.62662 ; with the printed 4788.87: 6953.70137
+[ok]   sector inclusions: (2/3) atan(1/8) >= 0.0829 and (2/3)(pi/2 + 3/10) = pi/3 + 1/5
+[ok]   C = 0.0: Re G0(4) >= 0.925/4 and |4 G0(4) - 1| <= 1.0584/16  G0(4) = (0.252346811839 - 0.000151852803634j)
+[ok]   C = 0.5: Re G0(4) >= 0.925/4 and |4 G0(4) - 1| <= 1.0584/16  G0(4) = (0.248047877902 - 3.91578740387e-5j)
+[ok]   C = 0.8158: Re G0(4) >= 0.925/4 and |4 G0(4) - 1| <= 1.0584/16  G0(4) = (0.245467075903 + 5.80976493367e-10j)
+[ok]   C = 1.0: Re G0(4) >= 0.925/4 and |4 G0(4) - 1| <= 1.0584/16  G0(4) = (0.244007163624 + 1.42884671962e-5j)
+largest ratio actual/bound over all sample points: value 0.06494, derivative 0.06254
+[ok]   all sampled |G0 - G_11| and |y d/dy (G0 - G_11)| are below the bounds of Theorem 1
+Im G0(4; C): C=0 -0.0001518528 ; C=1 1.4288467e-5 ; C=0.8158 5.8097649e-10
+[ok]   Im G0(4; 0) < 0 < Im G0(4; 1)
+d/dC Im G0(4; C) near 0.8158 (centred difference): 9.3007251e-5 ; zero by one secant step: 0.8157937534
+[ok]   slope positive and zero inside (0.815393752, 0.816198751)
+problems: 0

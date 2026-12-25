@@ -1,0 +1,16 @@
+reference self-consistency (C=1/2, R0=14, R1=6): |G diff| = [7.53e-60 +/- 2.61e-64], |H diff| = [2.06e-58 +/- 4.03e-61]
+   reference: G(4) = [0.248047877901805598282524908765 +/- 3.91e-31] + [-3.91578740386708195131494447330e-5 +/- 4.78e-35]j
+              dG/dC(4) = [-0.00833259341411693845534970326999 +/- 4.47e-33] + [0.000158013683787124454129443336285 +/- 1.44e-34]j
+E Cj=1/64 R=1/64 m=4 R1=4 R0=14 rho=1e-13 rC=1/40 rate=40: 15 samples, worst box ratio 8.251e-01  [cert 9.1 s, total 11.9 s]
+E Cj=33/64 R=1/64 m=4 R1=4 R0=14 rho=1e-13 rC=1/40 rate=40: 15 samples, worst box ratio 7.592e-01  [cert 10.0 s, total 12.7 s]
+E Cj=53/64 R=1/64 m=4 R1=4 R0=14 rho=1e-13 rC=1/40 rate=40: 15 samples, worst box ratio 7.863e-01  [cert 8.8 s, total 11.6 s]
+E Cj=63/64 R=1/64 m=4 R1=4 R0=14 rho=1e-13 rC=1/40 rate=40: 15 samples, worst box ratio 6.683e-01  [cert 9.0 s, total 11.8 s]
+E2 Cj=1/64 R=1/64 m=4 R1=6 R0=14 rho=1e-17 rC=1/40 rate=40: 15 samples, worst box ratio 8.068e-04  [cert 10.7 s, total 14.0 s]
+E2 Cj=53/64 R=1/64 m=4 R1=6 R0=14 rho=1e-17 rC=1/40 rate=40: 15 samples, worst box ratio 5.294e-04  [cert 10.8 s, total 14.1 s]
+
+SUMMARY (cpu 77 s)
+  E G over interval              60 comparisons, worst ratio 0.825126  (E st_cert2 Cj=1/64 R=1/64 m=4 R1=4 R0=14 rho=1e-13 rC=1/40 rate=40 C=1/64 fam 1)
+  E dG/dC over interval          60 comparisons, worst ratio 0.672009  (E st_cert2 Cj=1/64 R=1/64 m=4 R1=4 R0=14 rho=1e-13 rC=1/40 rate=40 C=1/64 fam 1)
+  E2 G over interval             30 comparisons, worst ratio 0.000806807  (E2 st_cert2 Cj=1/64 R=1/64 m=4 R1=6 R0=14 rho=1e-17 rC=1/40 rate=40 C=1/64 fam 0)
+  E2 dG/dC over interval         30 comparisons, worst ratio 0.000222864  (E2 st_cert2 Cj=1/64 R=1/64 m=4 R1=6 R0=14 rho=1e-17 rC=1/40 rate=40 C=1/64 fam 0)
+  violations (ratio > 1): 0

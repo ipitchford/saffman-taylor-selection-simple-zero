@@ -1,0 +1,3 @@
+cover_main.out: 34 intervals; cover_route2.out: 34 intervals; 100 pairs with a common point
+smallest overlap/width: Im G 0.000 (intervals [1671/2048,27/32], [3341/4096,1671/2048]); Im dG/dC 0.010 (intervals [1671/2048,27/32], [3341/4096,1671/2048])
+incompatible pairs: 0

@@ -1,0 +1,19 @@
+st_cover2: R1=4 R0=14 N=75 (least term about 4.49e-24, float) rho=1e-13 rC=1/40 m=4 | prec=192 n=40 vth=0.35 mode=mono | cover [13/16, 27/32]
+OK [13/16, 3341/4096] = [0.8125000000, 0.8156738281] steps 569 | Im G(4) in [-3.07524720e-7, -1.09287415e-8] sign - | Im dG/dC(4) in [9.30179586e-5, 9.36065895e-5] MONO | Re G(4) >= 2.45468086e-1 | Re G >= 3.44259e-2 on path discs, >= n/a on real leg discs | cpu 9.6 s
+OK [3341/4096, 1671/2048] = [0.8156738281, 0.8159179688] steps 569 | Im G(4) in [-1.13501408e-8, 1.17465736e-8] sign ? | Im dG/dC(4) in [9.29760475e-5, 9.30399142e-5] MONO | Re G(4) >= 2.45466130e-1 | Re G >= 3.44265e-2 on path discs, >= n/a on real leg discs | cpu 12.8 s
+OK [1671/2048, 27/32] = [0.8159179688, 0.8437500000] steps 570 | Im G(4) in [1.09951636e-8, 2.53291157e-6] sign + | Im dG/dC(4) in [8.80516097e-5, 9.30374052e-5] MONO | Re G(4) >= 2.45243436e-1 | Re G >= 3.44265e-2 on path discs, >= n/a on real leg discs | cpu 10.1 s
+
+TILING of [13/16, 27/32] by 3 closed intervals with shared endpoints: EXACT
+runs 3 (0 retried), cpu 32 s
+path steps where neither dist <= hlen nor hlen < dist was certain (stepped exactly to the segment end): 0
+Re G > 0 on every disc of the path for every C in the cover: lower bound 3.44259e-2; on the discs of the real leg [4, R1]: n/a; Re G(4;C) >= 2.45243436e-1
+Im dG/dC(4;C) > 0 on ALL intervals (literal monotonicity on the cover): YES, lower bound 8.80516097e-5
+
+CERTIFIED (conditional on H(R1=4, R0=14, N=75, rho=1e-13, rC=1/40, m=4) for all C in [13/16, 27/32]):
+  Im G(4;C) < 0 for C in [13/16, c-],  c- = 13686713/16777216 = 0.815791666507721
+  Im G(4;C) > 0 for C in [c+, 27/32],  c+ = 13686783/16777216 = 0.815795838832855
+  Im dG/dC(4;C) >= 9.29760475e-5 > 0 for C in [3341/4096, 1671/2048] (which contains [c-, c+]); c+ - c- = 4.172e-06
+  hence C -> Im G(4;C) has exactly one zero in [13/16, 27/32], it lies in (c-, c+), and Im dG/dC(4;.) > 0 there.
+  moreover Im dG/dC(4;C) >= 8.80516097e-5 > 0 for ALL C in [13/16, 27/32].
+  Re G(y;C) > 0 on the discs covering the whole path, in particular on the real segment [4, 4], for all C in [13/16, 27/32].
+RESULT: PASS (partial cover of [13/16, 27/32] only; no statement about [0,1])

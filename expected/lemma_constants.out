@@ -1,0 +1,102 @@
+lemma_constants.py   python-flint arb, prec 256 bits
+printed bounds are rounded outwards (upper bounds up, lower bounds down): a 6-digit upper bound is the value
+held by the script times (1 + 1e-5), rounded to 6 digits; the unpadded main-set values follow the main set
+series g_1..g_180 computed exactly in Q[C];  r_C = 1/20 (disc |C - 1/2| <= 11/20), tau = tan(beta1) = 1/8, gamma = 3/10
+first coefficients: g1..g7 = 1, 0, (-1/2)*x, 1/2, 3/8*x^2, (-3)*x, (-5/16)*x^3 + 35/8
+
+== A1 main set (region Omega(rho1), all C in the disc) ==
+main set:
+   N = 11, R = 39/10, rho = 7.26140482276, q = 6.3333333
+   M <= 14638.5  (nonlinear tail part <= 2261.87),  a <= 4752.34
+   P2 <= 0.801724, Pmax <= 0.0527103, v <= 2.68242
+   Kf(q+1) <= 0.390770, Kf(q+4/3) <= 0.383710, Kf(2q) <= 0.319119
+   lam1 <= 0.531519, F0 <= 1857.05, Me = 4788.87, emax = Me rho^-q <= 0.0168695, mu >= 0.930412, nl <= 1.63386e-5, lam <= 0.688004
+   [ok]   A1 main set: Pmax < 1, mu > 0, (H3), (H4) lam < 1, q > 1   [R1 = 39/10, N = 11]
+   upper part of D (Im eta >= 0):  |G0 - G_N| <= 6953.70 * |y|^-(N-1/2),  N - 1/2 = 10.5000
+   lower sector (Im eta < 0): m^-q <= (1+tau^2)^(q/2) |eta|^-q, factor <= 1.05033;  so on all of D  |G0 - G_N| <= 7303.62 * |y|^-(N-1/2)
+   [ok]   uniform constant: Me (3/(2 sqrt2))^q (1+tau^2)^(q/2) <= 7310
+   -- the same quantities as the script holds them (30 significant digits, rounded to nearest, NOT padded).
+      Each is the upper end point of a 256-bit ball (mu: lower end point); the 6-digit figures above are these
+      values times (1 + 1e-5) (lower bounds: times (1 - 1e-5)), rounded to 6 digits.
+      rho1 = (2 sqrt2/3) R1^(3/2) = 7.26140482275984940833964076136   (midpoint of the ball; radius < 1e-70)
+      q    = 2N/3 - 1 = 6.33333333333333333333333333333
+      M    <= 14638.3584260085594516521220915
+      tail <= 2261.84476409685649615409447813
+      a    <= 4752.29215963532396271353178048
+      P2   <= 0.801716321527589239850778878442
+      Pmax <= 0.0527098173259427508120170202789
+      v    <= 2.68238896639632075179541393682
+      Kf(q+1)   <= 0.390765664599321809888314999274
+      Kf(q+4/3) <= 0.383706608037319105975026292443
+      Kf(2q)    <= 0.319115704277420108557000829114
+      lam1 <= 0.531513316054943891247765373994
+      F0   <= 1857.03260413004370437555603196
+      Me   =  4788.818523981957107725044479564337532821   (the number M_e of Theorem 1: F0/(1 - lam1) = 3963.89623818600485174915698177 rounded up, then 19 times
+              multiplied by 1.01 and rounded up; a 256-bit number, printed here to 40 digits)
+      emax = Me rho1^-q <= 0.0168693209257789556770490012879
+      mu   = 1 - Pmax - emax >= 0.930420861748278293510933978433
+      nl   = 3 Kf(2q) rho1^(1-q) / (2 mu^4) <= 1.63384761496435781562811516186e-5
+      lam  = lam1 + 2 nl Me <= 0.687997310533045030662437367377
+      Me (3/(2 sqrt2))^q                  <= 6953.62661933158046687180957333
+      (1+tau^2)^(q/2)                     <= 1.05032179715525534773622907821
+      Me (3/(2 sqrt2))^q (1+tau^2)^(q/2)  <= 7303.54560756296825362712154929
+      bound at |y| = R1: emax / R1        <= 0.00432546690404588607103820545844
+      emax (3 rho1/2 + 5/4) / R1          <= 0.0525202829866477254287948926290
+   at |y| = R1: |G0 - G_N| <= 0.00432551,  |y d/dy(G0 - G_N)| <= 0.0525208
+   theta1 = (2/3) atan(tau) >= 0.082903321, theta2 = pi/3 + (2/3) gamma >= 1.2471974, R1 / cos(beta1)^(2/3) <= 3.9202080
+   [ok]   the sector { |y| >= 3.921, -theta1 <= arg y <= theta2 } lies in D  (3.921 >= R1 / cos(beta1)^(2/3))
+   [ok]   y = 4 (eta = 16 sqrt2/3) is an interior point of D:  rho(4) > rho1
+
+== A4 real-axis tail (real y >= R1) ==
+   kappa_U = P2 + Me rho1^(4/3-q) c^2 <= 1.05831   (all C in the disc: |y G0 - 1| <= kappa_U / y^2)
+   [ok]   q >= 4/3
+   [ok]   kappa_U / R1^2 < 1  (so Re G0 > 0 on [R1, inf))
+   [ok]   kappa_U <= 1.2
+   [ok]   kappa_U / 16 <= 0.075  (Re G0 >= 0.925 / y for y >= 4)
+   |dG0/dC| <= (1 + kappa_U/R1^2) / (R1 r_C) <= 5.48508  for real C in [0,1], real y >= R1 (Cauchy on |C - C0| <= r_C)
+      unpadded (30 digits): kappa_U <= 1.05829869280868715569869418803,  (1 + kappa_U/R1^2)/(R1 r_C) <= 5.48502122180370105891828729009
+
+== which R1 close (same r_C, tau, gamma; best N in 6..16) ==
+   R1 = 4 : closes, best N = 13, lam1 <= 0.4864, lam <= 0.5949, emax <= 0.01245
+   R1 = 39/10 : closes, best N = 11, lam1 <= 0.5320, lam <= 0.6887, emax <= 0.01689
+   R1 = 19/5 : closes, best N = 11, lam1 <= 0.5636, lam <= 0.8489, emax <= 0.02948
+   [ok]   the hypotheses of Theorem A1 also hold with R1 = 19/5 (N = 11)
+   R1 = 37/10 : does not close for N = 6..16;  (N: lam1, reason) 6: 0.6845, (H3) not certain for any Me on the grid; 7: 0.6596, (H3) not certain for any Me on the grid; 8: 0.6344, (H3) not certain for any Me on the grid; 9: 0.6267, (H3) not certain for any Me on the grid; 10: 0.6123, (H3) not certain for any Me on the grid; 11: 0.6004, (H3) not certain for any Me on the grid; 12: 0.6001, (H3) not certain for any Me on the grid; 13: 0.5949, (H3) not certain for any Me on the grid; 14: 0.5937, (H3) not certain for any Me on the grid; 15: 0.6073, (H3) not certain for any Me on the grid; 16: 0.6153, (H3) not certain for any Me on the grid
+   R1 = 18/5 : does not close for N = 6..16;  (N: lam1, reason) 6: 0.7171, (H3) not certain for any Me on the grid; 7: 0.6943, (H3) not certain for any Me on the grid; 8: 0.6699, (H3) not certain for any Me on the grid; 9: 0.6663, (H3) not certain for any Me on the grid; 10: 0.6537, (H3) not certain for any Me on the grid; 11: 0.6438, (H3) not certain for any Me on the grid; 12: 0.6490, (H3) not certain for any Me on the grid; 13: 0.6474, (H3) not certain for any Me on the grid; 14: 0.6512, (H3) not certain for any Me on the grid; 15: 0.6771, (H3) not certain for any Me on the grid; 16: 0.6952, (H3) not certain for any Me on the grid
+   R1 = 7/2 : does not close for N = 6..16;  (N: lam1, reason) 6: 0.7538, (H3) not certain for any Me on the grid; 7: 0.7336, (H3) not certain for any Me on the grid; 8: 0.7106, (H3) not certain for any Me on the grid; 9: 0.7125, (H3) not certain for any Me on the grid; 10: 0.7027, (H3) not certain for any Me on the grid; 11: 0.6957, (H3) not certain for any Me on the grid; 12: 0.7090, (H3) not certain for any Me on the grid; 13: 0.7130, (H3) not certain for any Me on the grid; 14: 0.7249, (H3) not certain for any Me on the grid; 15: 0.7707, (H3) not certain for any Me on the grid; 16: 0.8059, (H3) not certain for any Me on the grid
+   R1 = 3 : does not close for N = 6..16;  (N: lam1, reason) 6: 1.034, lam1 >= 1 not excluded; 7: 1.049, lam1 >= 1 not excluded; 8: 1.050, lam1 >= 1 not excluded; 9: 1.135, lam1 >= 1 not excluded; 10: 1.178, lam1 >= 1 not excluded; 11: 1.237, lam1 >= 1 not excluded; 12: 1.438, lam1 >= 1 not excluded; 13: 1.605, lam1 >= 1 not excluded; 14: 1.896, lam1 >= 1 not excluded; 15: 2.835, lam1 >= 1 not excluded; 16: 4.034, lam1 >= 1 not excluded
+
+== eps_N on the subdomains D_R = D cap {m(eta) >= rho(R)}:  |G0 - G_N| <= Me m^-q / |y| ==
+   (N chosen to minimise the bound at |y| = R among those that close)
+   R = 39/10: N = 11, lam <= 0.6887, |G0 - G_N| <= 0.004330 and |y d/dy(G0 - G_N)| <= 0.05257 at |y| = R; decay |y|^-(N-1/2) above
+   R = 5: N = 16, lam <= 0.3086, |G0 - G_N| <= 8.328e-5 and |y d/dy(G0 - G_N)| <= 0.001421 at |y| = R; decay |y|^-(N-1/2) above
+   R = 6: N = 20, lam <= 0.2234, |G0 - G_N| <= 2.547e-6 and |y d/dy(G0 - G_N)| <= 5.613e-5 at |y| = R; decay |y|^-(N-1/2) above
+   R = 8: N = 32, lam <= 0.1426, |G0 - G_N| <= 1.200e-9 and |y d/dy(G0 - G_N)| <= 3.989e-8 at |y| = R; decay |y|^-(N-1/2) above
+   R = 10: N = 44, lam <= 0.1066, |G0 - G_N| <= 2.249e-13 and |y d/dy(G0 - G_N)| <= 1.034e-11 at |y| = R; decay |y|^-(N-1/2) above
+   R = 12: N = 58, lam <= 0.08520, |G0 - G_N| <= 1.769e-17 and |y d/dy(G0 - G_N)| <= 1.062e-15 at |y| = R; decay |y|^-(N-1/2) above
+   R = 14: N = 74, lam <= 0.07106, |G0 - G_N| <= 6.249e-22 and |y d/dy(G0 - G_N)| <= 4.708e-20 at |y| = R; decay |y|^-(N-1/2) above
+
+== A3 start enclosures at y0 = R0 exp(i pi/3)  (line version on eta = i s, s >= rho(R0); Kf(p) = 1/(p-1)) ==
+   delta0 = Me rho0^-q / R0 >= |G0 - G_N|;   delta1 = delta0 (3 rho0/2 + 5/4) >= |y d/dy (G0 - G_N)|;
+   rho_real = delta1 / r_C  bounds all four quantities for real C in [0,1];
+   rho_cplx = 2 delta1 / r_C bounds them for complex C with dist(C,[0,1]) <= r_C/2 = 1/40.
+   R0 = 10, N = 45 (index before least majorant term): lam <= 0.01839, Me <= 2.063e+30, delta0 <= 3.599e-14, delta1 <= 1.655e-12, rho_real <= 3.309e-11, rho_cplx <= 6.619e-11   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 9.070e-15)
+   R0 = 12, N = 60 (index before least majorant term): lam <= 0.01218, Me <= 3.957e+45, delta0 <= 2.419e-18, delta1 <= 1.452e-16, rho_real <= 2.904e-15, rho_cplx <= 5.808e-15   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 6.266e-19)
+   R0 = 14, N = 75 (index before least majorant term): lam <= 0.008830, Me <= 1.007e+62, delta0 <= 7.405e-23, delta1 <= 5.578e-21, rho_real <= 1.116e-19, rho_cplx <= 2.231e-19   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 1.944e-23)
+   R0 = 16, N = 75: lam <= 0.008153, Me <= 8.713e+61, delta0 <= 3.065e-27, delta1 <= 2.813e-25, rho_real <= 5.625e-24, rho_cplx <= 1.125e-23   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 7.610e-28)
+   R0 = 16, N = 90 (index before least majorant term): lam <= 0.006779, Me <= 1.996e+79, delta0 <= 1.098e-27, delta1 <= 1.007e-25, rho_real <= 2.015e-24, rho_cplx <= 4.029e-24   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 2.900e-28)
+   R0 = 18, N = 75: lam <= 0.007612, Me <= 7.746e+61, delta0 <= 4.212e-31, delta1 <= 4.602e-29, rho_real <= 9.204e-28, rho_cplx <= 1.841e-27   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 9.859e-32)
+   R0 = 18, N = 108 (index before least majorant term): lam <= 0.005264, Me <= 1.083e+101, delta0 <= 8.102e-33, delta1 <= 8.852e-31, rho_real <= 1.770e-29, rho_cplx <= 3.541e-29   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 2.164e-33)
+   R0 = 20, N = 75: lam <= 0.007166, Me <= 7.027e+61, delta0 <= 1.490e-34, delta1 <= 1.904e-32, rho_real <= 3.807e-31, rho_cplx <= 7.615e-31   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 3.283e-35)
+   R0 = 20, N = 126 (index before least majorant term): lam <= 0.004242, Me <= 4.494e+123, delta0 <= 3.134e-38, delta1 <= 4.004e-36, rho_real <= 8.008e-35, rho_cplx <= 1.602e-34   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 8.422e-39)
+   R0 = 24, N = 75: lam <= 0.006470, Me <= 6.038e+61, delta0 <= 1.616e-40, delta1 <= 2.707e-38, rho_real <= 5.414e-37, rho_cplx <= 1.083e-36   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 3.151e-41)
+   R0 = 24, N = 168 (index before least majorant term): lam <= 0.002867, Me <= 1.654e+179, delta0 <= 7.447e-50, delta1 <= 1.248e-47, rho_real <= 2.495e-46, rho_cplx <= 4.990e-46   (first omitted majorant term gbar_{N+1} R0^-(N+1) = 2.032e-50)
+   [ok]   rho_cplx(R0 = 14, N = 75) <= 1e-17
+   [ok]   rho_cplx(R0 = 14, N = 75) <= 1e-13  (what the integration path needs)
+   [ok]   A3 set (16, 75) present
+   [ok]   A3 set (18, 75) present
+   [ok]   A3 set (20, 75) present
+   [ok]   A3 set (24, 75) present
+
+CPU seconds: 0.8
+ALL CHECKS CERTAIN

@@ -1,0 +1,3 @@
+cover_main.out: 34 intervals; cover_variant.out: 34 intervals; 100 pairs with a common point
+smallest overlap/width: Im G 0.008 (intervals [25/32,13/16], [13/16,3341/4096]); Im dG/dC 0.004 (intervals [3341/4096,1671/2048], [1671/2048,27/32])
+incompatible pairs: 0

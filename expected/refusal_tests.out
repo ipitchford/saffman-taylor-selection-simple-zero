@@ -1,0 +1,13 @@
+T1 C=0 rho=1e-6 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[1.7917595 +/- 3.08e-8] + [0.60111651 +/- 3.93e-10]j (segment arc, step 460))  [as required]
+T1 C=0 rho=1e-3 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[2.5044041 +/- 2.20e-8] + [1.0471976 +/- 4.89e-8]j (segment ray, step 119))  [as required]
+T1 C=0 rho=1e-1 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[2.6390573 +/- 2.97e-8] + [1.0471976 +/- 4.89e-8]j (segment ray, step 0))  [as required]
+T1 C=1 rho=1e-6 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[1.7917595 +/- 3.08e-8] + [0.58539253 +/- 1.73e-9]j (segment arc, step 464))  [as required]
+T1 C=1 rho=1e-3 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[2.5096914 +/- 1.08e-8] + [1.0471976 +/- 4.89e-8]j (segment ray, step 113))  [as required]
+T1 C=1 rho=1e-1 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[2.6390573 +/- 2.97e-8] + [1.0471976 +/- 4.89e-8]j (segment ray, step 0))  [as required]
+T1 C=0.815793753 rho=1e-6 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[1.7917595 +/- 3.08e-8] + [0.58860703 +/- 2.66e-11]j (segment arc, step 463))  [as required]
+T1 C=0.815793753 rho=1e-3 (R0=14, R1=6) -> REFUSED (Re G > 0 not certified on the disc at s=[2.5089671 +/- 4.30e-8] + [1.0471976 +/- 4.89e-8]j (segment ray))  [as required]
+T1 C=0.815793753 rho=1e-1 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[2.6390573 +/- 2.97e-8] + [1.0471976 +/- 4.89e-8]j (segment ray, step 0))  [as required]
+T2 start data G = 1e-6, P = 1 at y0 (R0=14, R1=6) -> REFUSED (no a priori enclosure at s=[2.6390573 +/- 2.97e-8] + [1.0471976 +/- 4.89e-8]j (segment ray, step 0))  [as required]
+T3 start data on the local branch-point solution, singularity 0.004 ahead on the ray: G = [0.0416017 +/- 2.36e-8], P = [6.93361 +/- 2.75e-6] -> REFUSED (Re G > 0 not certified on the disc at s=[2.6350466 +/- 4.58e-8] + [1.0471976 +/- 4.89e-8]j (segment ray))  [as required]
+T4 C-interval [1/4, 3/4] with m = 1 (R0=14, R1=6, rho=1e-20) -> REFUSED (no a priori enclosure at s=[1.7917595 +/- 3.08e-8] + [0.85996785 +/- 1.59e-9]j (segment arc, step 408))  [as required]
+refusal tests: 0 case(s) not as required

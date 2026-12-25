@@ -1,0 +1,4 @@
+g_k from the integrator (st_cert2.series_polys) and from the lemma (stlib.series_polys), k = 1..90
+degree of g_75 in C: 37 ; g_7 = (-5/16)*x^3 + 35/8
+identical in Q[C] for k = 1..75: YES
+identical in Q[C] for k = 1..90: YES

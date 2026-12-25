@@ -1,0 +1,473 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\hypersetup{pdfauthor={Anonymous},
+  pdftitle={Saffman-Taylor finger selection: the Stokes multiplier has exactly one zero on 0<=C<=1, and the zero is simple},
+  pdfsubject={Computer-assisted proof; AI-assisted; not peer reviewed}, pdfkeywords={Saffman-Taylor finger, Stokes multiplier, selection, ball arithmetic}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cm}{c_-}
+\newcommand{\cp}{c_+}
+
+\title{Saffman--Taylor finger selection\\[0.3em]
+\large The Stokes multiplier has exactly one zero on $0\le C\le1$, and the zero is simple}
+\author{Anonymous}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A viscous finger in a Hele-Shaw channel has, at vanishing surface tension, a continuous family of possible widths. At small surface tension, selection theory predicts that only a discrete set survives, fixed by the zeros of a Stokes multiplier. The rigorous selection theorem of Xie and Tanveer (2003) reduces the question to the zeros of the Stokes multiplier $\tilde S(a)$ of Combescot's inner equation $y(yG')'+G^{-2}=y^2+C$, $a=2^{1/3}C$, and takes from numerical computation the hypothesis that $\tilde S$ has a discrete set of zeros $a_n$ with $\tilde S'(a_n)\ne 0$. This note proves, for $0\le C\le 1$, that the Stokes multiplier has exactly one zero $C_0$, that $C_0\in(13686713/2^{24},\,13686783/2^{24})=(0.8157916\ldots,0.8157958\ldots)$, and that $\dd S/\dd C(C_0)>0$. Equivalently $\tilde S$ has exactly one zero $a_0\in[0,2^{1/3}]$, with $1.027833092961<a_0<1.027838349763$, and it is simple. The proof has two parts: a quantitative sector lemma with explicit constants, proved by a contraction in a weighted norm, and a validated integration in ball arithmetic of the equation and its derivative in $C$, from the edge of the lemma's sector to the real point $y=4$. The result supplies the Stokes-multiplier hypothesis of Theorem~1.11(1) of the 2003 paper for the branch with leading coefficient $a_0$, and its nonvanishing hypothesis in Theorem~1.11(2) for the other $a\in[0,2^{1/3}]$; every remaining hypothesis and every resulting existence or nonexistence conclusion remain those of that paper. It is computer-assisted, AI-assisted, not peer reviewed and not formalised.
+\end{abstract}
+
+\section{In plain language}
+
+Push air into a thin layer of oil trapped between two glass plates, and the air advances as a single rounded finger. Experiments since Saffman and Taylor's 1958 study \cite{SaffmanTaylor1958} show that the finger settles at a width of about half the channel. The mathematics without surface tension allows any width; with a small surface tension only special widths are possible, and which ones depends on whether a certain exponentially small quantity, a Stokes multiplier, vanishes. Formal asymptotics and numerical work in the 1980s located the zeros of that multiplier as a function of one parameter; the first one, about $a=1.0278$, corresponds to the narrowest finger the theory selects.
+
+In 2003 Xie and Tanveer turned the selection argument into a theorem, with one numerical input: that the multiplier's zeros are isolated and simple at the computed values. The paper says that a rigorous confirmation ``is yet to be carried out for this problem''. A report from 2004 and a thesis from 2013 each state that the multiplier vanishes somewhere in an interval; neither states that the zero there is the only one, or that it is simple. Section~\ref{sec:compare} compares what they state with their printed figures.
+
+This note proves uniqueness and simplicity for the first zero: on the range $0\le C\le 1$ (that is, $0\le a\le 1.2599$) the multiplier vanishes exactly once, at a point known to within $4.2\times10^{-6}$ in $C$, and it crosses zero with non-zero slope. The proof combines pen-and-paper estimates with an explicit error bound, and a computer calculation in ball arithmetic, which rounds every result outwards; the correctness of the arithmetic library is assumed (Section~\ref{sec:limits}). Section~\ref{sec:consequence} says exactly what this adds to the 2003 theorem, and Section~\ref{sec:limits} what it does not.
+
+\section{Results at a glance}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lX>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+& Claim & Status and where\\
+\midrule
+R1 & The decaying solution $G_0(y;C)$ exists and is analytic in $(y,C)$ on a sector domain $D\supseteq\{|y|\ge 3.9,\ 0\le\arg y\le\pi/3+1/5\}$, for $|C-\tfrac12|<\tfrac{11}{20}$, with $|G_0-G_{11}|\le 7310\,|y|^{-10.5}$. & Proved, Theorems \ref{thm:exist}--\ref{thm:unique}; constants computed in ball arithmetic\\
+R2 & $G_0$ is the solution of Theorem 4.2 of Xie--Tanveer (2003), read through its (4.16). & Proved, Theorem \ref{thm:ident}, using that paper's Lemma 4.6\\
+R3 & At $y_0=14e^{i\pi/3}$: $|G_0-G_{75}|\le 7.41\times10^{-23}$, $|y\partial_y(G_0-G_{75})|\le 5.58\times10^{-21}$. & Proved, Theorem \ref{thm:start}; computed\\
+R4 & For real $y\ge 3.9$: $\re G_0>0$, and $\im G_0(y;C)=S(C)\,d_1(y;C)/y$ with $d_1>0$; $S$ is analytic in $C$; at a zero $C_0$ of $S$, $y\,\im\partial_C G_0(y;C_0)=S'(C_0)\,d_1(y;C_0)$. & Proved, Theorems \ref{thm:tail}--\ref{thm:stokes}\\
+R5 & \textbf{Main Theorem}: $S$ has exactly one zero $C_0$ in $[0,1]$; $C_0\in(\cm,\cp)$; $S<0$ on $[0,C_0)$, $S>0$ on $(C_0,1]$; $S'(C_0)>0$. Moreover $\im\partial_C G_0(4;C)>0$ on all of $[0,1]$. & Proved, computer-assisted, Section \ref{sec:main}\\
+R6 & Supplies the Stokes-multiplier hypotheses of Theorem 1.11(1) at $a_0$, and of Theorem 1.11(2) for the other $a\in[0,2^{1/3}]$; the remaining hypotheses and conclusions are those of the 2003 paper. & Conditional consequence, Section \ref{sec:consequence}\\
+E1 & A second integration path, a variant run with other settings, 367 comparisons with a separate floating-point integrator and 12 refusal tests agree with the certified sets. & Consistency evidence, not proof, Section \ref{sec:evidence}\\
+\bottomrule
+\end{tabularx}
+\caption{Claims. ``Computed'' means printed by a bundled script in ball arithmetic; the proofs of the formulas it evaluates are in the text.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+(E) & Combescot's inner equation $y\,(y\,G')'+G^{-2}=y^2+C$\\
+$a$ & the parameter of Xie--Tanveer (2003): $C=2^{-1/3}a$\\
+$c$ & $3^{2/3}/2$\\
+$\eta$, $\psi$ & $\eta=\tfrac{2\sqrt2}{3}y^{3/2}$ (so $y=c\,\eta^{2/3}$), $\psi=yG-1$; the variables of the 2003 paper\\
+$\rho(R)$ & $\tfrac{2\sqrt2}{3}R^{3/2}$, the value of $|\eta|$ at $|y|=R$\\
+$g_k$, $G_N$ & coefficients $g_k\in\mathbb Q[C]$ of the formal solution $G\sim\sum g_k y^{-k}$; $G_N=\sum_{k\le N}g_k y^{-k}$\\
+$U$ & the closed disc $|C-\tfrac12|\le\tfrac{11}{20}$; $U^\circ$ its interior\\
+$r_U$, $r_J$ & $r_U=1/20$, the distance by which $U$ extends beyond each end of $[0,1]$; $r_J=1/40$, the jet radius of the integration (the script's \texttt{--rC})\\
+$\Omega$, $D$ & the sector domain in the $\eta$-plane and its image in the $y$-plane (Section \ref{sec:lemma})\\
+$G_0(y;C)$ & the solution of (E) with $G_0\sim 1/y$ on $D$ (Theorem \ref{thm:exist})\\
+$S(C)$, $\tilde S(a)$ & Stokes multiplier as a function of $C$ (Theorem \ref{thm:stokes}); the 2003 paper's multiplier, $\tilde S(a)=2^{1/4}3^{-1/6}S(2^{-1/3}a)$\\
+$s$, $P$, $H$, $K$ & $s=\ln y$; $P=y\partial_yG$; $H=\partial_CG$; $K=y\partial_y\partial_CG$\\
+$\cm$, $\cp$ & $13686713/2^{24}$ and $13686783/2^{24}$\\
+\bottomrule
+\end{tabularx}
+\caption{Notation.}
+\end{table}
+
+\section{The inner equation, the Stokes multiplier and the real-axis criterion}\label{sec:setup}
+
+Xie and Tanveer \cite{XT2003} write the leading inner problem as (their (1.20))
+\begin{equation}\label{eq:E}
+y\frac{\dd}{\dd y}\Big(y\frac{\dd G}{\dd y}\Big)+G^{-2}=y^2+2^{-1/3}a,\qquad G\sim y^{-1},
+\end{equation}
+with the finger width $\lambda$ related to $a$ by $a=\frac{2\lambda-1}{1-\lambda}\epsilon^{-4/3}$ (their (1.23)). We write $C=2^{-1/3}a$, so that (E) is $y(yG')'+G^{-2}=y^2+C$, the form used in \cite{LiuTanveer2004} and \cite{Rosenblatt2013}. The 2003 paper changes variables to $\eta=\frac{2\sqrt2}{3}y^{3/2}$ and $\psi=yG-1$ (its (1.26)), proves that the decaying solution $\psi_0$ exists in a sector (its Theorem 4.2), and that on the real axis $\im\psi_0(\eta,a)=S(a)\eta^{1/6}e^{-\eta}(1+o(1))$ (its Theorem 4.9), with $S(a)$ a positive multiple of the multiplier $\tilde S(a)$ of its (1.24). Its Theorem 1.9(3) and Remark 4.10 state that $\im\psi_0$ vanishes on the real axis if and only if $\tilde S(a)=0$, and its Theorem 1.11 ties the existence of a finger with parameter $a$ to this condition.
+
+Appendix~\ref{app:dict} lists the dictionary between that paper's printed formulas and (E), including four places where printed formulas differ from what (1.20) and (1.26) give. None of them affects what follows.
+
+The real-axis criterion used here (Theorem~\ref{thm:stokes}) is: for real $C$ and every real $y\ge 3.9$, the sign of $\im G_0(y;C)$ is the sign of $S(C)$; and at a real zero $C_0$ of $S$, the sign of $\im\partial_CG_0(y;C_0)$ is the sign of $S'(C_0)$. So three sign statements at the single point $y=4$ settle the count of zeros and their simplicity on $[0,1]$.
+
+\section{The quantitative sector lemma}\label{sec:lemma}
+
+This section proves existence, bounds and analyticity of $G_0$ with explicit constants. Numbers called \emph{computed} are printed by the bundled script \texttt{lemma\_constants.py} in 256-bit ball arithmetic (see the Reproduction section at the end); every comparison there is true only if certain.
+
+\subsection{Variables}
+
+Throughout, $\arg$ is the principal argument and $|\arg y|<2\pi/3$, so $\arg\eta=\tfrac32\arg y$. The ray $\arg y=\pi/3$ is the positive imaginary $\eta$-axis.
+
+\begin{lemma}[change of variables]\label{lem:cov}
+For $G$ analytic near $y$, with $'=\dd/\dd\eta$ on the right,
+\[
+\frac{y(yG')'+G^{-2}-y^2-C}{2y^2}=F(\psi):=\psi''-\frac{\psi'}{3\eta}+\frac{4(1+\psi)}{9\eta^2}+\frac{(1+\psi)^{-2}-1}{2}-\frac{2C}{3^{4/3}\eta^{4/3}}.
+\]
+\end{lemma}
+\begin{proof}
+$y\,\dd/\dd y=\tfrac32 D$ with $D=\eta\,\dd/\dd\eta$. From $G=(1+\psi)/y$: $y(yG')'=[\tfrac94D^2\psi-3D\psi+1+\psi]/y$ and $G^{-2}=y^2(1+\psi)^{-2}$. Divide by $2y^2$ and use $y^3=\tfrac98\eta^2$, $D^2\psi=\eta^2\psi''+\eta\psi'$, $C/(2y^2)=2C/(3^{4/3}\eta^{4/3})$.
+\end{proof}
+
+\begin{lemma}[exact pair]\label{lem:pair}
+$\psi_1=\eta^{1/6}e^{-\eta}$ and $\psi_2=\eta^{1/6}e^{\eta}$ solve $Lw:=w''-w'/(3\eta)-(1-\tfrac{7}{36\eta^2})w=0$, and $\psi_1\psi_2'-\psi_1'\psi_2=2\eta^{1/3}$.
+\end{lemma}
+\begin{proof}Direct differentiation. This is the pair of (4.14)--(4.15) of \cite{XT2003}.\end{proof}
+
+\subsection{The formal series and its residual}
+
+Write $G=\sum_{k\ge1}g_k(C)y^{-k}$, $u=1/y$, $p(u)=\sum_{i\ge1}g_{i+1}u^i$. Equation (E) becomes $\sum_kk^2g_ku^k+u^{-2}[(1+p)^{-2}-1]-C=0$; the coefficient of $u^j$ is $j^2g_j+a_{j+2}-C\delta_{j0}$ with $a_m=[u^m](1+p)^{-2}=-2g_{m+1}+(\text{a polynomial in }g_2,\dots,g_m)$, which determines $g_{m+1}\in\mathbb Q[C]$. The first terms are $g_1=1$, $g_2=0$, $g_3=-C/2$, $g_4=\tfrac12$, $g_5=\tfrac38C^2$, $g_6=-3C$, $g_7=\tfrac{35}{8}-\tfrac{5}{16}C^3$. Put $G_N=\sum_{k\le N}g_ky^{-k}$ and $\psi_N=yG_N-1$.
+
+For $g\in\mathbb Q[C]$ let $\|g\|=\sum_j|[D^j]\,g(\tfrac12+D)|\,(\tfrac{11}{20})^j$, so that $\sup_U|g|\le\|g\|$ and $\|gh\|\le\|g\|\,\|h\|$; put $\bar g_k=\|g_k\|$.
+
+\begin{lemma}[residual]\label{lem:res}
+Let $\Res_N=y(yG_N')'+G_N^{-2}-y^2-C$, $\bar P(x)=\sum_{k=2}^N\bar g_kx^{k-1}$, $A_m=[x^m](1-\bar P(x))^{-2}\ge0$. If $R>0$ and $\bar P(1/R)<1$, then for $C\in U$ and $|y|\ge R$, $|\Res_N(y)|\le M|y|^{-(N-2)}$ with
+\[
+M=M_N(R):=\sum_{j=N-2}^{N}j^2\bar g_jR^{N-2-j}+R^N\Big[(1-\bar P(1/R))^{-2}-\sum_{m<N}A_mR^{-m}\Big].
+\]
+\end{lemma}
+\begin{proof}
+As a function of $u$, $\Res_N=\sum_{k\le N}k^2g_ku^k+u^{-2}[(1+p_N)^{-2}-1]-C$ is analytic where $|p_N|<1$. For $j\le N-3$ the coefficient $a_{j+2}[p_N]$ involves only $g_2,\dots,g_{j+3}$, all present in $p_N$, so the coefficient of $u^j$ is the one the recurrence annihilates. Hence $\Res_N=\sum_{j=N-2}^{N}j^2g_ju^j+u^{-2}\sum_{m\ge N}a_m[p_N]u^m$. Since $(1+p)^{-2}=\sum_n(-1)^n(n+1)p^n$ and $\|\cdot\|$ is submultiplicative, $\|a_m[p_N]\|\le[x^m]\sum_n(n+1)\bar P^n=A_m$. For $|u|=x\le1/R$ the bound follows, and the bracket increases with $x$.
+\end{proof}
+
+\begin{lemma}[coefficients of the error equation]\label{lem:coef}
+Let $R>0$, $P_2:=\sum_{k=3}^N\bar g_kR^{3-k}$, $P_{\max}:=P_2/R^2<1$, $\rho=\rho(R)$. For $C\in U$ and $|y|\ge R$:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $|\psi_N|\le P_2|y|^{-2}\le P_{\max}$;
+\item $r_N:=F(\psi_N)=\Res_N/(2y^2)$ satisfies $|r_N|\le \mathsf a\,|\eta|^{-2N/3}$, $\mathsf a:=Mc^{-N}/2$;
+\item $V:=(1+\psi_N)^{-3}-1-1/(4\eta^2)$ satisfies $|V|\le v|\eta|^{-4/3}$, $v:=3P_2c^{-2}/(1-P_{\max})^3+\rho^{-2/3}/4$;
+\item $Q(e):=\tfrac12[(1+\psi_N+e)^{-2}-(1+\psi_N)^{-2}]+(1+\psi_N)^{-3}e$ satisfies, for $|e|,|e_1|,|e_2|\le\varepsilon$ with $\mu:=1-P_{\max}-\varepsilon>0$: $|Q(e)|\le 3|e|^2/(2\mu^4)$ and $|Q(e_1)-Q(e_2)|\le(3\varepsilon/\mu^4)|e_1-e_2|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $|\psi_N|\le\sum\bar g_k|y|^{1-k}\le|y|^{-2}\sum\bar g_kR^{3-k}$. (ii) Lemmas \ref{lem:cov}, \ref{lem:res} and $|y|^{-N}=c^{-N}|\eta|^{-2N/3}$. (iii) $|(1+z)^{-3}-1|\le 3|z|/(1-|z|)^3$; $|y|^{-2}=c^{-2}|\eta|^{-4/3}$; $|\eta|^{-2}\le\rho^{-2/3}|\eta|^{-4/3}$. (iv) $Q(0)=\partial_eQ(0)=0$ and $\partial_e^2Q=3(1+\psi_N+e)^{-4}$ with $|1+\psi_N+e|\ge\mu$; integrate along segments.
+\end{proof}
+
+\begin{lemma}[error equation]\label{lem:erreq}
+For twice differentiable $e$: $F(\psi_N+e)=r_N+Le-Ve+Q(e)$. Hence $F(\psi_N+e)=0$ if and only if $Le=-r_N+Ve-Q(e)$.
+\end{lemma}
+\begin{proof}
+$F(\psi_N+e)-F(\psi_N)=Le+e/(4\eta^2)+\tfrac12[(1+\psi_N+e)^{-2}-(1+\psi_N)^{-2}]+e$, and the last two terms equal $Q(e)-((1+\psi_N)^{-3}-1)e$.
+\end{proof}
+
+\subsection{The inverse of \texorpdfstring{$L$}{L} along vertical lines}
+
+Fix $\rho_1>0$, $\tau=\tan\beta_1\in(0,1)$, $\gamma\in(0,\pi/2)$. Let $\Omega=Q_1\cup W_2\cup S_-$ with
+$Q_1=\{\re\eta\ge0,\ \im\eta\ge0,\ |\eta|\ge\rho_1\}$, $W_2=\{|\eta|\ge\rho_1,\ \pi/2<\arg\eta\le\pi/2+\gamma\}$, $S_-=\{\im\eta<0,\ \re\eta\ge\rho_1,\ \arg\eta\ge-\beta_1\}$.
+Let $m(\eta)=|\eta|$ on $Q_1\cup W_2$ and $m(\eta)=\re\eta$ on $S_-$. Then $m$ is continuous, $\rho_1\le m\le|\eta|\le(1+\tau^2)^{1/2}m$, and
+(U) if $\eta\in\Omega$ and $s\ge0$ then $\eta+is\in\Omega$ and $m(\eta+is)\ge m(\eta)$;
+(R) if $\eta\in Q_1\cup S_-$ and $s\ge0$ then $\eta+s\in Q_1\cup S_-$, $|\eta+s|\ge|\eta|$ and $m(\eta+s)\ge m(\eta)$.
+(On $Q_1\cup W_2$, $|\eta+is|^2=|\eta|^2+2s\im\eta+s^2$ increases and the argument moves towards $\pi/2$; from $S_-$ the vertical line keeps $\re\eta\ge\rho_1$ until it enters $Q_1$. Moves to the right increase $\re\eta$ and, when $\re\eta\ge0$, $|\eta|$.) The interior $\Omega^\circ$ is the union of $\{|\eta|>\rho_1,\ 0<\arg\eta<\pi/2+\gamma\}$ and $\{\re\eta>\rho_1,\ |\arg\eta|<\beta_1\}$, two simply connected sets with convex intersection, so it is connected and simply connected. Let $D=\{c\,\eta^{2/3}:\eta\in\Omega\}$; on $D$, $-\tfrac23\beta_1\le\arg y\le\tfrac\pi3+\tfrac23\gamma$.
+
+For $p>0$ let $X_p$ be the space of $f$ continuous on $\Omega$ (or $\Omega\times U$), analytic in the interior, with $\|f\|_p:=\sup m^p|f|<\infty$. For $f\in X_p$, $p>1$, define
+\[
+I_j[f](\eta)=-i\int_0^\infty\frac{\psi_j(\eta+is)f(\eta+is)}{2(\eta+is)^{1/3}}\,\dd s\quad(j=1,2),\qquad Tf=\psi_2I_1[f]-\psi_1I_2[f],
+\]
+that is, $Tf(\eta)=-\int_0^\infty(\eta/(\eta+is))^{1/6}\sin(s)\,f(\eta+is)\,\dd s$.
+
+\begin{lemma}\label{lem:inverse}
+For $f\in X_p$, $p>1$: (a) $I_j[f]$ is analytic in $\Omega^\circ$, continuous on $\Omega$, with $I_j'=\psi_jf/(2\eta^{1/3})$; (b) $e=Tf$ is analytic in $\Omega^\circ$, $Le=f$, and $e'=\psi_2'I_1-\psi_1'I_2$; (c) $T$ maps functions analytic in $(\eta,C)$ to functions analytic in $(\eta,C)$.
+\end{lemma}
+\begin{proof}
+On a vertical line $|\psi_j(t)|=|t|^{1/6}e^{\mp\re\eta}$, so the integrand is $O(|t|^{-1/6-p})$. For $\eta,\eta'$ in a disc in $\Omega^\circ$ apply Cauchy's theorem on the quadrilateral $\eta,\eta',\eta'+iS,\eta+iS$ (in $\Omega^\circ$ by (U)); the top side is $O(S^{-1/6-p})$. This gives (a). For (b), $e'=\psi_2'I_1-\psi_1'I_2$, $e''=\psi_2''I_1-\psi_1''I_2+(\psi_1\psi_2'-\psi_1'\psi_2)f/(2\eta^{1/3})$, so $Le=f$ by Lemma \ref{lem:pair}. (c) Parameter integrals with locally uniform bounds.
+\end{proof}
+
+\begin{lemma}[kernel bounds]\label{lem:kernel}
+Let $B_p=\int_0^\infty(1+\sigma^2)^{-p/2}\dd\sigma$, $\kappa_6=(1+\tau^2)^{1/12}$ and
+$K_f(p)=\max\{\tfrac12(1/\rho_1+\kappa_6(B_p+\tau)),\ (\cos\gamma)^{-p/2}/(p-1)\}$.
+For $f\in X_p$, $p>1$, $\eta\in\Omega$: $|\psi_2I_1|+|\psi_1I_2|\le K_f(p)\|f\|_p\,m(\eta)^{1-p}$. Hence $|Tf(\eta)|\le K_f(p)\|f\|_pm(\eta)^{1-p}$ and $|(Tf)'(\eta)|\le(1+\tfrac{1}{6|\eta|})K_f(p)\|f\|_pm(\eta)^{1-p}$.
+\end{lemma}
+\begin{proof}
+On the vertical path $t=\eta+is$, $|\psi_2(\eta)\psi_1(t)/(2t^{1/3})|=|\psi_1(\eta)\psi_2(t)/(2t^{1/3})|=|\eta/t|^{1/6}/2$. On $W_2$: $|\eta/t|\le1$ and $|\eta+is|^2\ge|\eta|^2\cos\gamma\,(1+\sigma)^2$ with $\sigma=s/|\eta|$, since $\sin\arg\eta\ge\cos\gamma$; both terms together are at most $\|f\|_p|\eta|^{1-p}(\cos\gamma)^{-p/2}/(p-1)$. On $Q_1\cup S_-$, the $\psi_2I_1$ term: by (R) and (U) the closed quarter-plane $\eta+\{s+is'\}$ lies in $\Omega$ and the arc at radius $S$ contributes $O(S^{5/6-p})$, so $I_1(\eta)=-\int_0^\infty g(\eta+s)\,\dd s$ with $g=\psi_1f/(2t^{1/3})$; there $|\psi_2(\eta)\psi_1(\eta+s)/(2(\eta+s)^{1/3})|\le e^{-s}/2$, giving $\le\|f\|_pm^{1-p}/(2\rho_1)$. On $Q_1$, the $\psi_1I_2$ term: $|\eta+is|^2\ge|\eta|^2+s^2$, giving $\le\|f\|_p|\eta|^{1-p}B_p/2$. On $S_-$, $\eta=x-ib'$ with $0<b'\le\tau x$: $|t|\ge x$, $|\eta/t|^{1/6}\le\kappa_6$ and $\int_0^\infty m(\eta+is)^{-p}\dd s\le x^{1-p}(\tau+B_p)$. The derivative bound follows from Lemma \ref{lem:inverse}(b).
+\end{proof}
+
+On a single half-line $\ell=\{is:s\ge\rho_0\}$ with the norm $\sup s^p|f(is)|$, the vertical-path estimate gives the same statements with $K_f(p)=1/(p-1)$ (the \emph{line version}).
+
+\subsection{Existence, bounds and analyticity}\label{sec:exist}
+
+\paragraph{Hypotheses $H(N,R_1,\tau,\gamma)$.} Here $U=\{|C-\tfrac12|\le\tfrac{11}{20}\}$ remains fixed; its distance beyond each endpoint of $[0,1]$ is $r_U:=1/20$. Let $N\ge4$, $q:=2N/3-1$, $\rho_1=\rho(R_1)$; let $M,\mathsf a,P_2,P_{\max},v$ be as in Lemmas \ref{lem:res}--\ref{lem:coef} with $R=R_1$; put $\lambda_1:=v\rho_1^{-1/3}K_f(q+4/3)$, $F_0:=\mathsf aK_f(q+1)$; and choose $M_e>0$ such that
+(H1) $P_{\max}<1$; (H2) $\mu:=1-P_{\max}-M_e\rho_1^{-q}>0$; (H3) $F_0+\lambda_1M_e+nM_e^2\le M_e$ with $n:=3K_f(2q)\rho_1^{1-q}/(2\mu^4)$; (H4) $\lambda:=\lambda_1+2nM_e<1$.
+
+\begin{theorem}[existence and bounds]\label{thm:exist}
+Under $H(N,R_1,\tau,\gamma)$ there is exactly one $e\in X_q$ with $\|e\|_q\le M_e$ satisfying $e=T[-r_N+Ve-Q(e)]$. The function $\psi_0=\psi_N+e$, $G_0=(1+\psi_0)/y$, is analytic in $(y,C)$ on $D^\circ\times U^\circ$, continuous on $D\times U$, solves (E) on $D^\circ$, and for $(y,C)\in D\times U$,
+\[
+|G_0-G_N|\le M_e\,m(\eta)^{-q}/|y|,\qquad |y\partial_y(G_0-G_N)|\le M_e\,m(\eta)^{-q}\big(\tfrac32|\eta|+\tfrac54\big)/|y|.
+\]
+\end{theorem}
+\begin{proof}
+Let $\Phi(e)=T[-r_N+Ve-Q(e)]$ on $B=\{\|e\|_q\le M_e\}$. For $e\in B$, $|e|\le M_e\rho_1^{-q}=:\varepsilon$, and $\mu>0$ by (H2), so $Q(e)$ is analytic. By Lemma \ref{lem:coef} and $|\eta|\ge m$: $|r_N|\le\mathsf am^{-(q+1)}$, $|Ve|\le vM_em^{-(q+4/3)}$, $|Q(e)|\le\tfrac{3}{2\mu^4}M_e^2m^{-2q}$. By Lemma \ref{lem:kernel}, $m^q|\Phi(e)|\le F_0+\lambda_1M_e+nM_e^2\le M_e$ by (H3). Likewise $\|\Phi(e_1)-\Phi(e_2)\|_q\le(\lambda_1+2nM_e)\|e_1-e_2\|_q$, using Lemma \ref{lem:coef}(iv) pointwise with the bound $M_em^{-q}$ in place of $\varepsilon$. By (H4) $\Phi$ is a contraction of the complete set $B$. The iterates $\Phi^n(0)$ are analytic in $(\eta,C)$ and converge uniformly, so $e$ is analytic on $\Omega^\circ\times U^\circ$, and for each fixed $\eta\in\Omega$ it is analytic in $C\in U^\circ$. By Lemma \ref{lem:inverse}(b) and Lemmas \ref{lem:erreq}, \ref{lem:cov}, $G_0$ solves (E). Finally $G_0-G_N=e/y$ and $y\partial_y(e/y)=(\tfrac32\eta e'-e)/y$, with $|e'|\le(1+\tfrac{1}{6|\eta|})M_em^{-q}$.
+\end{proof}
+
+\paragraph{Main parameter set (computed).} $N=11$, $R_1=39/10$, $\tau=1/8$, $\gamma=3/10$, with the fixed parameter disc $U=\{|C-\tfrac12|\le11/20\}$: $\rho_1=7.26140\ldots$, $q=19/3$, $M\le14638.5$, $\mathsf a\le4752.34$, $P_2\le0.801724$, $P_{\max}\le0.0527103$, $v\le2.68242$, $K_f(q+1)\le0.390770$, $K_f(q+4/3)\le0.383710$, $K_f(2q)\le0.319119$, $\lambda_1\le0.531519$, $F_0\le1857.05$, $M_e=4788.8185\ldots$ (printed $4788.87$), $M_e\rho_1^{-q}\le0.0168695$, $\mu\ge0.930412$, $n\le1.63386\times10^{-5}$, $\lambda\le0.688004$. Each displayed upper bound to six significant digits is the script's 256-bit upper endpoint multiplied by $1+10^{-5}$ and rounded outward. The displayed lower bound for $\mu$ is its lower endpoint multiplied by $1-10^{-5}$ and rounded outward. Hence, for $|C-\tfrac12|\le\tfrac{11}{20}$:
+$D\supseteq\{|y|\ge3.9,\ 0\le\arg y\le\pi/3+1/5\}\cup\{|y|\ge3.921,\ -0.0829\le\arg y\le0\}$; $y=4$ and the arc $|y|=4$, $0\le\arg y\le\pi/3$, are interior to $D$; and $|G_0-G_{11}|\le6953.70\,|y|^{-10.5}$ for $0\le\arg y\le\pi/3+1/5$, $\le7303.62\,|y|^{-10.5}\le7310\,|y|^{-10.5}$ on all of $D$. The hypotheses also hold for $R_1=19/5$ and for $R_1=4$, and are not certain for $R_1=37/10$ with any $N\in\{6,\dots,16\}$; the latter is the negative control of the script.
+
+\begin{theorem}[uniqueness]\label{thm:unique}
+Fix $C\in\mathbb C$ and a vertical half-line $\ell=\{x_0+is:s\ge s_0\}$, $s_0>0$. Let $\psi^a,\psi^b$ be $C^2$ along $\ell$ with $1+\psi\ne0$, $F(\psi)=0$, $\psi\to0$ as $s\to\infty$ and $\int_\ell|\psi|\,\dd s<\infty$. Then $\psi^a=\psi^b$ on $\ell$.
+\end{theorem}
+\begin{proof}
+$d=\psi^a-\psi^b$ satisfies $Ld=Wd$ with $W=\frac{2+\psi^a+\psi^b}{2(1+\psi^a)^2(1+\psi^b)^2}-1-\frac{1}{4\eta^2}$. Where $|\psi^a|,|\psi^b|\le\tfrac12$, $|W|\le 24\,(|\psi^a|+|\psi^b|)+1/(4|\eta|^2)$, which is integrable on $\ell$. With $h=Wd$, $P(\eta)=-\int_0^\infty(\eta/(\eta+is'))^{1/6}\sin(s')h(\eta+is')\dd s'$ solves $LP=h$ along $\ell$ (line version of Lemma \ref{lem:inverse}) and $|P(\eta)|\le\int_{\text{above }\eta}|h|$. So $d-P=\alpha\psi_1+\beta\psi_2$; along $\ell$, $|\alpha\psi_1+\beta\psi_2|=|\eta|^{1/6}|\alpha e^{-x_0}e^{-is}+\beta e^{x_0}e^{is}|$ tends to $0$ only if $\alpha=\beta=0$, while $d\to0$ and $P\to0$. Hence $d=P$; with $\Delta(s)=\sup_{s'\ge s}|d|$, $\Delta(s)\le\Delta(s)\int_s^\infty|W|$, so $\Delta(s)=0$ for large $s$, and $d\equiv0$ by uniqueness for the initial value problem.
+\end{proof}
+
+\begin{corollary}\label{cor:class}
+For each $C\in U$, $G_0(\cdot;C)$ is the only solution of (E), analytic near some vertical half-line $\ell\subset\Omega^\circ$, with $\psi=yG-1\to0$ and $\int_\ell|\psi|\,|\dd\eta|<\infty$; two parameter sets satisfying $H$ give the same $G_0$ on their common domain.
+\end{corollary}
+
+\begin{theorem}[identification with the 2003 paper]\label{thm:ident}
+Let $a$ be real with $C=2^{-1/3}a\in U$, and let $\psi_0^{XT}(\eta,a)$ be the solution constructed in the proof of Theorem 4.2 of \cite{XT2003}: the fixed point, in the space $B_1$ of its (4.18)--(4.19), of its integral equation (4.17) with right-hand side (4.16). Then $\psi_0^{XT}(\eta,a)=yG_0(y;C)-1$, $y=c\,\eta^{2/3}$, on $\mathcal R_1\cap\Omega^\circ$, where $\mathcal R_1=\{|\eta|>\rho_0,\ \arg\eta\in(-\pi/8,5\pi/8)\}$ is that paper's region.
+\end{theorem}
+\begin{proof}
+Equation (4.16) as printed is $F(\psi)=0$ with $2C=2^{2/3}a$, because $(1+\psi)^{-2}-1=-2\psi+\sum_{n\ge2}(-1)^n(n+1)\psi^n$. By that paper's Lemma 4.6 the fixed point lies in $B_1$, so it is analytic in $\mathcal R_1$ and $O(\eta^{-4/3})$. On a half-line $\{is:s\ge\max(\rho_0,\rho_1)+1\}$ both functions are analytic decaying solutions of $F=0$, integrable, with $1+\psi\ne0$ for large $s$; Theorem \ref{thm:unique} gives equality there, and the identity theorem extends it to the connected set $\mathcal R_1\cap\Omega^\circ$ (here $\pi/2+\gamma<5\pi/8$ and $\beta_1<\pi/8$).
+\end{proof}
+Only the existence statement of that paper's Lemma 4.6 is used. If one prefers not to use it, Theorem \ref{thm:exist} with Corollary \ref{cor:class} defines $\psi_0$, and the uniqueness class of that paper's Theorem 4.2 (decay with no rate) is replaced by the integrable class of Theorem \ref{thm:unique}.
+
+\subsection{Start enclosures on the anti-Stokes ray}
+
+\begin{theorem}[start enclosures]\label{thm:start}
+Let $y_0=R_0e^{i\pi/3}$, $\rho_0=\rho(R_0)$, and let $(N,R_0)$ satisfy the line version of $H$, with constant $M_e$. Put $r_U:=1/20$, $\delta_0=M_e\rho_0^{-q}/R_0$, and $\delta_1=\delta_0(\tfrac32\rho_0+\tfrac54)$. With $E=G_0-G_N$ at $y_0$:
+(a) for all $C\in U$, $|E|\le\delta_0$ and $|y\partial_yE|\le\delta_1$;
+(b) for real $C\in[0,1]$, $|\partial_CE|\le\delta_0/r_U$ and $|y\partial_y\partial_CE|\le\delta_1/r_U$;
+(c) for complex $C$ with $\operatorname{dist}(C,[0,1])\le r_U/2$, the four quantities in (a)--(b) are at most $2\delta_1/r_U$.
+\end{theorem}
+\begin{proof}
+(a) The line version of Theorem \ref{thm:exist} on $\ell=\{is:s\ge\rho_0\}$, with Theorem \ref{thm:unique} to identify its fixed point with $\psi_0-\psi_N$ on $\ell$. (b), (c) $E(y_0;\cdot)$ and $y\partial_yE(y_0;\cdot)$ are analytic on $U^\circ$ and bounded by (a) there. For $C\in[0,1]$ and $r<r_U$ the closed disc of radius $r$ about $C$ lies in $U^\circ$; Cauchy's estimate on its boundary gives $|\partial_Cf(C)|\le\sup|f|/r$, and letting $r\to r_U$ gives (b). (The circle of radius exactly $r_U$ reaches the boundary of $U$ at $C=0$ and $C=1$.) For (c) use radius $r<r_U/2$ about the given $C$.
+\end{proof}
+
+For $R_0=14$, $N=75$ the script computes $\delta_0\le7.41\times10^{-23}$, $\delta_1\le5.58\times10^{-21}$, so $\rho_{\mathrm{real}}:=\delta_1/r_U\le1.12\times10^{-19}$ and $\rho_{\mathrm{cplx}}:=2\delta_1/r_U\le2.24\times10^{-19}$. Rows for $R_0=10,\dots,24$ are in Appendix~\ref{app:const}.
+
+\subsection{The real-axis tail and the Stokes multiplier}
+
+\begin{theorem}[real-axis tail]\label{thm:tail}
+For $C\in U$ and real $y\ge R_1=3.9$: (a) $|yG_0-1|\le\kappa y^{-2}$ with $\kappa:=P_2+M_e\rho_1^{4/3-q}c^2\le1.0584$; (b) $\re G_0\ge(1-\kappa y^{-2})/y>0$, and $\re G_0\ge0.925/y$ for $y\ge4$; (c) for real $C\in[0,1]$, $|\partial_CG_0(y;C)|\le(1+\kappa R_1^{-2})/(R_1r_U)\le5.4851$, and $\partial_CG_0\to0$ as $y\to\infty$.
+\end{theorem}
+\begin{proof}
+(a) $|\psi_N|\le P_2y^{-2}$ and $|e|\le M_e\eta^{-q}\le M_e\rho_1^{4/3-q}\eta^{-4/3}$ with $\eta^{-4/3}=c^2y^{-2}$. (b) From (a), with $\kappa/R_1^2<1$ and $\kappa/16\le0.075$ (computed). (c) Theorem \ref{thm:exist} and Cauchy's estimate in $C$ on circles of radius $r<r_U$, letting $r\to r_U$.
+\end{proof}
+
+Let $\Sigma=\{\re\eta\ge\rho_1,\ |\arg\eta|\le\beta_1\}$. For $C\in U$ put $\psi_0^*(\eta;C)=\overline{\psi_0(\bar\eta;\bar C)}$ and $d=\psi_0-\psi_0^*$; for real $C$ and real $\eta$, $d=2i\im\psi_0$.
+
+\begin{lemma}[one zero forces zero]\label{lem:A}
+Let $z_{tt}=\mathfrak q z$ on $[t_*,\infty)$ with $\mathfrak q>0$ continuous, $z$ real and bounded. Then $zz_t\le0$, and a single zero of $z$ forces $z\equiv0$.
+\end{lemma}
+\begin{proof}
+$p=zz_t$ has $p_t=z_t^2+\mathfrak qz^2\ge0$. If $p(t_1)>0$ then $(z^2)_t=2p\ge2p(t_1)$ on $[t_1,\infty)$ and $z$ is unbounded. So $p\le0$, $z^2$ is non-increasing, and $z(t_1)=0$ gives $z=0$ on $[t_1,\infty)$, hence everywhere by uniqueness.
+\end{proof}
+
+\begin{theorem}[the Stokes multiplier and the derivative criterion]\label{thm:stokes}
+(a) There is a unique family $d_1(\eta;C)$, for real $\eta\ge\rho_1$ and $C\in U$, continuous in $C$ on $U$ and analytic in $C$ on $U^\circ$, real for real $C$, solving $Ld_1=Wd_1$ with
+\[
+W=\frac{2+\psi_0+\psi_0^*}{2(1+\psi_0)^2(1+\psi_0^*)^2}-1-\frac1{4\eta^2},
+\]
+and satisfying $d_1=\psi_1(1+a_1)$, $a_1\to0$ as $\eta\to+\infty$, uniformly for $C\in U$.
+(b) There is an analytic function $S$ on $U^\circ$ with $d(\eta;C)=2iS(C)d_1(\eta;C)$ for real $\eta\ge\rho_1$; for real $C$, $\im\psi_0(\eta;C)=S(C)d_1(\eta;C)$. With Theorem \ref{thm:ident}, the $S(a)$ of Theorem 4.9 of \cite{XT2003} is $S(2^{-1/3}a)$ and the $\tilde S(a)$ of its (1.24), (1.29) is $\tilde S(a)=2^{1/4}3^{-1/6}S(2^{-1/3}a)$.
+(c) For real $C\in U$, $d_1(\eta;C)>0$ for all real $\eta\ge\rho_1$. Hence $\im G_0(y;C)$ has the sign of $S(C)$ for every real $y\ge3.9$.
+(d) If $C_0\in U$ is real and $S(C_0)=0$, then for every real $y_*\ge3.9$, with $\eta_*=\rho(y_*)$, $y_*\im\partial_CG_0(y_*;C_0)=S'(C_0)\,d_1(\eta_*;C_0)$ with $d_1(\eta_*;C_0)>0$. In the variable $a=2^{1/3}C$: $\tilde S'(a_0)=2^{1/4}3^{-1/6}2^{-1/3}S'(C_0)$, and $\partial\im\psi_0/\partial a(\rho_0,a_0)=2^{-1/3}S'(C_0)d_1(\rho_0;C_0)$ for every real $\rho_0\ge\rho_1=7.2614\ldots$.
+\end{theorem}
+\begin{proof}
+$\psi_0^*$ solves $F=0$ with the same $C$, since the coefficients are real; as in Theorem \ref{thm:unique}, $Ld=Wd$ on $\Sigma$, and on the real axis $\int^\infty|W|\dd\eta<\infty$ uniformly in $C\in U$ by Theorem \ref{thm:tail}(a).
+(a) With $k(\eta,t)=(1-e^{-2(t-\eta)})/2\in[0,\tfrac12)$, the Volterra equation $a_1(\eta)=\int_\eta^\infty k(\eta,t)W(t)(1+a_1(t))\dd t$ has a unique bounded solution (Neumann series, $|a_1|\le\exp(\tfrac12\int_\eta^\infty|W|)-1$), analytic in $C$ and real for real $C$; $d_1=\psi_1(1+a_1)$ solves $Ld_1=Wd_1$, since $-\int_\eta^\infty(\eta/t)^{1/6}\sinh(\eta-t)h(t)\dd t$ solves $Lw=h$.
+(b) For fixed $C$ choose $\eta_b$ with $|a_1|<1$ on $[\eta_b,\infty)$. Then $d_2(\eta)=d_1(\eta)\int_{\eta_b}^\eta2t^{1/3}d_1(t)^{-2}\dd t$ is a second solution with $|d_2|\to\infty$. Since $d\to0$ (Theorem \ref{thm:tail}), $d=\alpha d_1$ on $[\rho_1,\infty)$. Put $S:=\alpha/(2i)=d(\eta_*;C)/(2id_1(\eta_*;C))$ for $\eta_*$ large enough that $|a_1(\eta_*;\cdot)|<1$ on $U$; this is analytic in $C$. For real $C$, $S(C)=\lim_{\eta\to\infty}\im\psi_0/(\eta^{1/6}e^{-\eta})$, the constant of Theorem 4.9 of \cite{XT2003}.
+(c) For real $C$, $z(t)=d_1(\eta(e^t);C)e^{-t}$ ($t=\ln y$) solves $z_{tt}=\mathfrak qz$ with $\mathfrak q=2\re G_0/|G_0|^4>0$ on $[\ln3.9,\infty)$ (Theorem \ref{thm:tail}); indeed $(L-W)(yz)=(z_{tt}-\mathfrak qz)/(2y^2)$ for every $C^2$ function $z$. $z$ is real, bounded and not identically zero, so by Lemma \ref{lem:A} it has no zero, and $z>0$ for large $t$.
+(d) Differentiate $d(\eta_*;C)=2iS(C)d_1(\eta_*;C)$ at $C_0$, using $S(C_0)=0$: $\partial_Cd=2iS'(C_0)d_1$. For real $\eta_*$, $\partial_C\psi_0^*(\eta_*;C_0)=\overline{\partial_C\psi_0(\eta_*;C_0)}$, so $\partial_Cd=2i\im\partial_C\psi_0$, and $\partial_C\psi_0=y\partial_CG_0$. The statements in $a$ follow from $\dd C/\dd a=2^{-1/3}$.
+\end{proof}
+
+\subsection{What a validated integration must certify}
+
+With $s=\ln y$ (so $\partial_s=y\partial_y$), (E) is $G_{ss}=e^{2s}+C-G^{-2}$. Differentiating in $C$ at fixed $s$ gives, for $H=\partial_CG$, $H_{ss}=1+2G^{-3}H$. As a first-order system for $Z=(G,P,H,K)$:
+\begin{equation}\label{eq:S}
+G_s=P,\quad P_s=e^{2s}+C-G^{-2},\quad H_s=K,\quad K_s=1+2G^{-3}H.\tag{S}
+\end{equation}
+By Theorem \ref{thm:exist}, $Z_0(y;C):=(G_0,y\partial_yG_0,\partial_CG_0,y\partial_y\partial_CG_0)(y;C)$ solves (S) along every path in $D^\circ$, for every $C\in U^\circ$.
+
+\begin{theorem}[the statement an integration completes]\label{thm:T7}
+Let $0<\cm<\cp<1$ and $\rho\ge2.24\times10^{-19}$. Suppose a validated integration of (S) proves, for every real $C\in[0,1]$ and every initial datum $Z(s_0)$, $s_0=\ln14+i\pi/3$, with $|G-G_{75}|,|y\partial_y(G-G_{75})|,|H-\partial_CG_{75}|,|K-y\partial_y\partial_CG_{75}|\le\rho$ at $y_0=14e^{i\pi/3}$, that the solution continues analytically with $G\ne0$ along a path $\Gamma\subset D^\circ$ from $y_0$ to $y=4$, and that
+(I1) $\im G(4;C)<0$ for $C\in[0,\cm]$; (I2) $\im G(4;C)>0$ for $C\in[\cp,1]$; (I3) $\im H(4;C)>0$ for $C\in[\cm,\cp]$.
+Then $S$ has exactly one zero $C_0$ in $[0,1]$; $C_0\in(\cm,\cp)$; $S<0$ on $[0,C_0)$ and $S>0$ on $(C_0,1]$; and $S'(C_0)>0$.
+\end{theorem}
+\begin{proof}
+By Theorem \ref{thm:start}, $Z_0(y_0;C)$ is an admissible datum. $Z_0(\cdot;C)$ is analytic on $D^\circ\supset\Gamma$ and solves (S), and continuation along $\Gamma$ of the solution with a given datum is unique; so the integration's statement applies to $Z_0(\cdot;C)$, whose end value is $Z_0(4;C)$. Hence (I1), (I2) hold for $G_0(4;C)$ and (I3) for $\partial_CG_0(4;C)$. By Theorem \ref{thm:stokes}(c) with $y_*=4$, $S<0$ on $[0,\cm]$ and $S>0$ on $[\cp,1]$. The real-analytic function $C\mapsto\im G_0(4;C)$ has positive derivative on $[\cm,\cp]$ and changes sign there, so it has exactly one zero $C_0\in(\cm,\cp)$, which by Theorem \ref{thm:stokes}(c) is the only zero of $S$ in $[0,1]$. Theorem \ref{thm:stokes}(d) with $y_*=4$ gives $S'(C_0)>0$.
+\end{proof}
+
+The certificate of Section~\ref{sec:main} does not use the start set of Theorem~\ref{thm:T7} as stated: it propagates jets of order~4 in real $C$, with a start set defined by bounds on $C$-derivatives up to order~4 (hypothesis $H_{\mathrm{int}}$ of Section~\ref{sec:startH}). The proof of Theorem~\ref{thm:T7} uses its start set only through the membership of the datum of $G_0$; the main theorem below is obtained by repeating that proof with the jet start set in its place.
+
+\section{The main theorem and its certificate}\label{sec:main}
+
+\begin{mainthm}
+For real $C\in[0,1]$ the Stokes multiplier $S(C)$ of Combescot's inner equation has exactly one zero $C_0$. It satisfies
+\[
+\cm=\frac{13686713}{2^{24}}=0.815791666507721\ldots<C_0<\cp=\frac{13686783}{2^{24}}=0.815795838832855\ldots,
+\]
+$S<0$ on $[0,C_0)$, $S>0$ on $(C_0,1]$, and $\dd S/\dd C(C_0)>0$. Equivalently, in the variable $a=2^{1/3}C$ of Xie and Tanveer, $\tilde S$ has exactly one zero $a_0\in[0,2^{1/3}]$, with
+\[
+1.027833092961<2^{1/3}\cm<a_0<2^{1/3}\cp<1.027838349763
+\]
+(outward-rounded), and $\dd\tilde S/\dd a(a_0)>0$. Moreover $\im\partial_CG_0(4;C)>0$ for every $C\in[0,1]$; this is a statement about $G_0$ at $y=4$, not about $S'$ away from $C_0$.
+\end{mainthm}
+
+\subsection{The start hypothesis, from the lemma}\label{sec:startH}
+
+The integration starts at $y_0=14e^{i\pi/3}$ from the exact polynomials $g_1,\dots,g_{75}$ (computed by the integrator's own recurrence; a bundled script checks that they coincide in $\mathbb Q[C]$ with the lemma's). It assumes:
+
+\smallskip
+\noindent\textbf{Integration hypothesis $H_{\mathrm{int}}$} ($R_0=14$, $N=75$, $\rho=10^{-13}$, $r_J=1/40$, $m=4$). \emph{The map $C\mapsto(G,y\partial_yG)(y_0;C)$ is four times continuously differentiable on $[0,1]$, and, with $E=G-G_{75}$, for every real $C\in[0,1]$ and $j=0,\dots,4$,
+\[
+\frac{|\partial_C^jE(y_0;C)|}{j!}\le \rho r_J^{-j},
+\qquad
+\frac{|\partial_C^j(y\partial_yE)(y_0;C)|}{j!}\le \rho r_J^{-j}.
+\]}
+\smallskip
+
+\noindent\emph{$H_{\mathrm{int}}$ holds for $G=G_0$.} By Theorem \ref{thm:start}(a), $f=E(y_0;\cdot)$ and $f=y\partial_yE(y_0;\cdot)$ are analytic on $U^\circ$ and bounded there by $\delta_0\le7.41\times10^{-23}$ and $\delta_1\le5.58\times10^{-21}$. For real $C\in[0,1]$ and every $r<1/20$, the closed disc of radius $r$ about $C$ lies in $U^\circ$, and Cauchy's estimate on its boundary circle gives $|f^{(j)}(C)|/j!\le5.58\times10^{-21}\,r^{-j}$. Letting $r\to1/20$ (the circle of radius $1/20$ reaches the boundary of $U$ at $C=0$ and $C=1$) gives $|f^{(j)}(C)|/j!\le5.58\times10^{-21}\cdot20^j\le\rho r_J^{-j}=10^{-13}\cdot40^j$ for all $j\ge0$. The margin at $j=0$ is a factor above $10^7$.
+
+\subsection{The validated integration}\label{sec:integ}
+
+The integrator (\texttt{st\_cert2.py}, driven by \texttt{st\_cover2.py}) uses Arb ball arithmetic through python-flint 0.9.0 at 192 bits.
+
+\paragraph{System and jets.} For each real $C$ the code integrates in $s$ along the path the levels $z_k=\frac1{k!}\partial_C^k(G,P)$, $k=0,\dots,4$: $(z_k^G)_s=z_k^P$, $(z_k^P)_s=[k=0](e^{2s}+C)+[k=1]-(G^{-2})_k$, where $(G^{-2})_k$ is the $k$-th Taylor coefficient in $C$ of $G^{-2}$. Level 1 is exactly the $(H,K)$ part of (S). Each level $k\ge1$ is affine in $z_k$ with the homogeneous part $\delta_{ss}=2G^{-3}\delta$.
+
+\paragraph{Start boxes.} On a subinterval $I=[C_j-R,C_j+R]$, levels $k<4$ start at the point $C_j$ with centre $\frac1{k!}\partial_C^k(G_{75},P_{75})(y_0;C_j)$ (exact Taylor shift) and radius $\rho/r_J^k$; level~4 covers the whole of $I$, its centre enlarged by the exact variation of the polynomial over $I$. Under $H_{\mathrm{int}}$ these boxes enclose the $C$-derivatives of the one family $G(\cdot;C)$.
+
+\paragraph{Path.} The ray $\arg y=\pi/3$ from $|y|=14$ to $|y|=4$, then the arc $|y|=4$ from $\arg y=\pi/3$ to $0$. In $s$ these are two segments; step points are balls containing the exact points, and the last point is $\ln4$ with imaginary part exactly $0$. The path lies in $\{|y|\ge4,\ 0\le\arg y\le\pi/3\}\subset D^\circ$.
+
+\paragraph{One step.} (1) An a priori enclosure on a disc of radius $r_s=f/(\sqrt2|y|^{3/2})$ ($f=0.45$, reduced by the factor $0.8$ when the test fails) by the complex Picard theorem: radii $b_i$ with $r_s\sup|F_i|\le b_i$, $F$ evaluated on (disc) $\times$ (boxes $+\,b$); the level-0 box must have a positive lower bound for $\re G$, otherwise the run refuses. (2) Taylor polynomials of degree 39 in the step variable by explicit recurrences on lists of balls, with remainders $b_iq^{40}/(1-q)$, $q=|h|/r_s\le0.35$, from Cauchy's estimate on the disc. (3) Update of each level by an affine (Lohner-type) form $c+Ae$, $|e_i|\le r_i$, using an enclosure of the fundamental matrix of $\delta_{ss}=2G^{-3}\delta$ over the level-0 box (mean-value form for level 0; exactly affine for levels $\ge1$). Floating point chooses step sizes and bases; these enter the ball arithmetic as exact numbers.
+
+\paragraph{From a $C$-interval to every real $C$.} For real $C\in I$, $d=C-C_j$, Taylor's formula with the integral form of the remainder gives $z_k(s;C)=\sum_{i=k}^{3}\binom ik z_i(s;C_j)d^{i-k}+\binom4kd^{4-k}A_k$, where $A_k$ is a weighted mean (non-negative weights of total mass one) of values $z_4(s;C')$, $C'\in I$, hence lies in every rectangle containing those values. At $y=4$ the code evaluates $G(4;C)$ and $\partial_CG(4;C)$ from this formula with $d$ ranging over 64 closed pieces of $[-R,R]$ (4096 pieces near the zero). Every inequality printed for a subinterval therefore holds for every real $C$ in it.
+
+\paragraph{Safeguards.} Three safeguards are part of the final code. (i) A step of the nominal length is taken only when ``step $<$ distance to the segment end'' is certified; otherwise the step goes exactly to the segment end, still subject to the certified ratio test $|h|<r_s$; the run counts the comparisons that were undecided and reports $0$. (ii) The refinement of the bracket around the zero refuses unless the radii of the intervals involved are dyadic and the number of pieces is a power of two, so that the rational end points it reports are exactly those of the pieces evaluated. (iii) The series self-check proves $W^2U\equiv1\bmod x^N$ ($x=1/y$) as an identity in $\mathbb Q[C]$, by evaluation at $D+1$ points with $D=3\cdot\mathrm{maxdeg}+2$ (a bound on the degree in $C$ of each coefficient); a bundled test shows that it accepts the computed series and rejects two perturbed ones. These safeguards were added after a review of the code; the output of the final run is identical to that of the run made before they were added, apart from CPU times and the added counter line.
+
+\paragraph{Tiling and output.} $[0,1]$ is tiled by 34 closed intervals with dyadic end points (32 of length $1/32$, with $[13/16,27/32]$ split at $3341/4096$ and $1671/2048$), half-width $R=1/64$ or less, verified in exact rational arithmetic. The run (command in the Reproduction section at the end) takes 34 integrations of 569--574 steps, about 290 CPU-seconds, no retry, exit status 0, and prints:
+\begin{itemize}[nosep]
+\item $\im G(4;C)<0$ for $C\in[0,\cm]$ and $\im G(4;C)>0$ for $C\in[\cp,1]$, $\cm=13686713/2^{24}$, $\cp=13686783/2^{24}$, $\cp-\cm=4.172\times10^{-6}$;
+\item $\im\partial_CG(4;C)\ge9.29760475\times10^{-5}$ for $C\in[3341/4096,1671/2048]\supset[\cm,\cp]$;
+\item $\im\partial_CG(4;C)\ge6.29754969\times10^{-5}$ for every $C\in[0,1]$;
+\item $\re G>0$ on every disc of the path (lower bound $3.42794\times10^{-2}$), $\re G(4;C)\ge2.44007155\times10^{-1}$;
+\item 0 undecided comparisons; \texttt{RESULT: PASS}.
+\end{itemize}
+
+\subsection{Proof of the Main Theorem}\label{sec:mainproof}
+
+The certified statement is: for every family $G(\cdot;C)$, $C\in[0,1]$, of solutions of (E) near $y_0$ whose data satisfy $H_{\mathrm{int}}$, each $G(\cdot;C)$ continues analytically along $\Gamma$ to $y=4$ with $G\ne0$, and (I1), (I2), (I3) hold with the bracket above (and $\im\partial_CG(4;C)>0$ on all of $[0,1]$). The family $G_0$ satisfies $H_{\mathrm{int}}$ (Section~\ref{sec:startH}), and it is $C^4$, indeed analytic, in $C$. We now repeat the proof of Theorem \ref{thm:T7} with the jet start set in place of the start set stated there. $G_0(\cdot;C)$ is analytic on $D^\circ\supset\Gamma$ and solves (E), its $C$-derivatives solve the differentiated system, and continuation along $\Gamma$ is unique; so the certified statement applies to $G_0$, and (I1), (I2) hold for $\im G_0(4;C)$ and (I3) for $\im\partial_CG_0(4;C)$. By Theorem \ref{thm:stokes}(c) with $y_*=4$, $S<0$ on $[0,\cm]$ and $S>0$ on $[\cp,1]$. On $[\cm,\cp]$, $C\mapsto\im G_0(4;C)$ is real-analytic with derivative $\ge9.2976\times10^{-5}>0$ and changes sign, so it has exactly one zero $C_0\in(\cm,\cp)$; by Theorem \ref{thm:stokes}(c) this is the only zero of $S$ in $[0,1]$, and $S$ has the stated signs. Theorem \ref{thm:stokes}(d) with $y_*=4$ and $\im\partial_CG_0(4;C_0)>0$ gives $S'(C_0)>0$, and $\tilde S'(a_0)=2^{1/4}3^{-1/6}2^{-1/3}S'(C_0)>0$. The bounds on $a_0$ are $2^{1/3}\cm$ and $2^{1/3}\cp$ computed in 256-bit ball arithmetic and rounded outward. \qed
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figure_ImG4.pdf}
+\caption{$\im G_0(4;C)$ against $C$, from an independent floating-point computation (110-bit arithmetic, Runge--Kutta; not certified). Shading marks the ranges where the certificate proves the sign: $\im G_0(4;C)<0$ on $[0,\cm]$ (blue) and $>0$ on $[\cp,1]$ (orange). The inset magnifies $[0.8150,0.8166]$ (same vertical units); the certified bracket $(\cm,\cp)$, of width $4.2\times10^{-6}$, is the thin grey line at the zero, too narrow to show as a band at this scale. By Theorem \ref{thm:stokes}(c), $\im G_0(4;C)$ has the sign of $S(C)$.}
+\label{fig:imG}
+\end{figure}
+
+\section{Consequence for the 2003 selection theorem}\label{sec:consequence}
+
+With Theorem \ref{thm:ident} (that is, reading the printed (4.12) of \cite{XT2003} according to its (4.16)) and Theorem \ref{thm:stokes}(b), the Main Theorem supplies, for the one zero $a_0=2^{1/3}C_0$ and nothing beyond it:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\tilde S(a_0)=0$ and $\tilde S'(a_0)\ne0$: the hypothesis of Theorem 4.22 of \cite{XT2003} (in its notation $S(a_n)=0$, $S'(a_n)\ne0$) and of its Theorem 1.11(1), which that paper takes from the numerical computations it cites (p.~11);
+\item relation (4.43), $\partial\im\psi_0/\partial a(\rho_0,a_0)\ne0$, at every real $\rho_0\ge7.2615$;
+\item $\tilde S(a)\ne0$ for every other $a$ with $0\le a\le2^{1/3}$: the hypothesis of Theorem 1.11(2) on that range.
+\end{enumerate}
+Thus, when all the remaining hypotheses of \cite{XT2003} are imposed as stated there, its Theorem 1.11(1) gives the existence and width-asymptotic conclusion stated there for the branch with leading coefficient $a_0$, and its Theorem 1.11(2) gives its stated nonexistence conclusion for the other parameters $a\in[0,2^{1/3}]$. Nothing here re-proves or checks those conclusions: Theorems 2.53, 4.9, 4.18, 4.22 and 1.11 and Lemma 4.21 of that paper are used as stated, with all their hypotheses, including its restrictions on $\epsilon,\delta,\delta_1,\lambda_m-\tfrac12$, condition (2.24), and a sufficiently large but unspecified $\rho_0$. No bound is supplied for how small $\epsilon$ must be, and the further quoted zeros $3.7168$ and $7.0934$ lie outside the range treated here.
+
+\section{Comparison with earlier work}\label{sec:compare}
+
+\paragraph{Liu and Tanveer (2004).} The report ``Rigorous error bounds for computed Saffman-Taylor finger widths'' \cite{LiuTanveer2004} (pp.~36--42 of the VIGRE report, read in full) treats the same equation (E) with the same $C$. Its Theorem~1 states that there is $C$ between $0.81$ and $0.82$ at which the Stokes constant vanishes. The proof bounds the normalised coefficients $b_n$ of the formal series, uses limits $\beta_0,\beta_1,\beta_2$ of $b_{3n+\tau}$ (its Lemma~2), a criterion attributed to Combescot et al.\ \cite{Combescot1988} that the Stokes constant vanishes if and only if $\beta_0+\beta_1+\beta_2=0$ (its Lemma~7), and values printed in its Lemma~5: at $C=0.81$, $2.780$, $-2.509$, $-0.269$, and at $C=0.82$, $2.843$, $-2.517$, $-0.327$, each $\pm0.001$. The printed sums are $0.002$ and $-0.001$; with the printed tolerances these sums lie in $[-0.001,0.005]$ and $[-0.004,0.002]$, so the printed figures do not by themselves determine the two signs, and the report prints no further digits. The computations are described as ``explicit calculation''; the arithmetic is not described. The report makes no statement on uniqueness or on the derivative.
+
+\paragraph{Rosenblatt (2013).} Chapter 4 of the thesis \cite{Rosenblatt2013} extends this approach (its footnote credits the 2004 working group). Its Lemma~4.3.4 states that $S(C)$ vanishes for some $C\in[0.65,1]$; the proof uses $N=307$, bounds checked numerically for the first $N+2$ coefficients, a check for $C\in[0,0.65]$ that gives $S\ge0$ there (the thesis normalises $S$ with the sign opposite to ours) and a sharper bound at $C=1$ that gives the other sign. Its Remark~4.2.5 states that uniqueness would follow if the derivative of the approximating polynomial were shown to converge to $S'(C)$ and to stay away from zero. That step is not carried out there.
+
+\paragraph{This note.} The Main Theorem is consistent with both results: the interval $(\cm,\cp)$ lies in $(0.815791,0.815796)$, which is contained in $(0.81,0.82)\cap[0.65,1]$. It adds uniqueness on $[0,1]$, simplicity of the zero, and a bracket of width $4.2\times10^{-6}$. The method differs from the coefficient-asymptotic approaches above: it bounds the actual solution in a sector and then integrates the equation and its $C$-derivative in ball arithmetic to the real axis. The works \cite{BCGS2023} and \cite{BCGG2025} combine explicit fixed-point estimates for inner equations with computer-assisted evaluations of parameter-free Stokes constants whose nonvanishing is at issue. Here the quantity depends on a parameter, and the conclusions concern a zero, its uniqueness and its simplicity. Costin, Costin and Kohut \cite{CCK2004} give bounds implying nonvanishing for Stokes constants of the parameter-free equation $2v''-t+v^{-2}=0$, arising in their treatment of fingers below half-channel width. The Muskat-bubble preprint \cite{BGG2026} describes the finger results of \cite{XT2003} as conditional on the existence of the selection parameter and remarks, for its different equation, that interval arithmetic could establish a finite set of roots.
+
+\section{Consistency evidence (not part of the proof)}\label{sec:evidence}
+
+\begin{itemize}
+\item \textbf{Second path.} The same integrator along the ray to $|y|=6$, the arc $|y|=6$ and the real segment $6\to4$, with $\rho=10^{-17}$, closes with the narrower bracket $(13686747/2^{24},13686749/2^{24})$, inside $(\cm,\cp)$; its interval enclosures are compatible with those of the main run (0 incompatible pairs, exact rational comparison).
+\item \textbf{Variant run.} The main path with other settings ($\rho=10^{-11}$, jet order 5, Taylor order 48, 256 bits, step factor 0.3) gives $(13682929/2^{24},6848235/2^{23})\supset(\cm,\cp)$ and is compatible with the main run.
+\item \textbf{Reference integrations.} A separate integrator (variable $y$, fixed-step Taylor method of order 36, 256-bit arithmetic, its own series code) was started from perturbed data inside the hypothesis set, including adversarial phases and the main-run configuration. Four tests make 367 comparisons with the certified sets (single $C$: 208; $C$-intervals: 60; jet coefficients: 9; the main configuration: 60; the second-path configuration: 30). No value fell outside a certified set. The largest ratios of distance to radius are 0.988 (single $C$), 0.338 ($C$-intervals) and 0.825 (main configuration), so the tests reach close to the boundary of the certified sets.
+\item \textbf{Refusals.} Twelve cases with start radii $10^{-6}$ to $10^{-1}$, start data near $G=0$, data on a local branch-point solution, and a too-wide $C$-interval: all refused, as required. The main configuration with $\rho=10^{-3}$ aborts.
+\item \textbf{Independent floating-point checks.} A separately written 60-digit computation gives $\im G_0(4;0)=-1.51853\times10^{-4}$, $\im G_0(4;1)=1.42885\times10^{-5}$, a zero at $0.8157937534$ and slope $9.3007\times10^{-5}$, inside the certified sets; the computation behind Figure~\ref{fig:imG} gives a zero in the bracket as well. A floating-point check of the lemma's bounds against direct numerical solutions (193 comparisons) found every bound satisfied, with ratios of bound to computed value between 3.89 and $1.56\times10^{4}$.
+\end{itemize}
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}[nosep]
+\item Only $0\le C\le1$ ($0\le a\le2^{1/3}$) is treated. The lemma's disc ends at $C=1.05$; the higher zeros quoted in \cite{XT2003}, $a=3.7168$ and $7.0934$ ($C\approx2.950$ and $5.630$), lie outside it.
+\item The proof is computer-assisted. The code is not formally verified; it was read line by line, reviewed by a second AI model and tested (Section \ref{sec:evidence}); Arb's elementary functions are assumed correct, and the properties of python-flint used are tested by a bundled script (20 properties). The lemma script evaluates formulas proved in the text; it does not prove them.
+\item The identification with the 2003 paper (Theorem \ref{thm:ident}) uses that paper's Lemma 4.6; uniqueness is proved in the integrable class of Theorem \ref{thm:unique}, not in the class ``$\psi\to0$ without rate'' of its Theorem 4.2.
+\item The results of the 2003 paper are used as stated. The author copy was used; its page and equation numbers, and the four printed-formula differences in Appendix \ref{app:dict}, refer to that copy, and the journal version was not compared.
+\item Numerical values from Combescot et al.\ (1986, 1988), Tanveer (1987), Dorsey and Martin (1987) and Chapman (1999) are quoted as the 2003 paper quotes them; none of them is used in a proof.
+\item The work is AI-assisted, is not peer reviewed and is not formalised; the checks are described in the Assurance statement.
+\end{itemize}
+
+\section{Summary in plain English}
+
+In the 2003 selection theory, the width of the narrowest Saffman--Taylor finger at small surface tension is tied to where a certain function of one parameter crosses zero. That theory assumed, on numerical grounds, that the crossing is clean and isolated. This note proves it for the first crossing: in the range $0\le C\le1$ there is exactly one crossing, between $0.8157916$ and $0.8157959$, and the function passes through zero with positive slope. This supplies the numerical assumption that the 2003 theorem needs for that finger. Its other hypotheses, and its conclusions, remain as stated there.
+
+\section*{Assurance statement}
+This work is AI-assisted: the mathematics, the programs and the text were produced with AI assistance, and every check described here was internal. The integration code was read line by line and reviewed by a second AI model; the three changes made in response were in place before the final run. The whole paper, with the lemma script, had a final adversarial reading by a second AI model on 25 December 2026, which raised 11 points; ten were applied, some in a modified form, and one, about the code, was found not to apply. A separately written floating-point program reimplements the formal series and the integration as a non-rigorous check (Section~\ref{sec:evidence}); it is not part of the proof. The work is not peer reviewed and is not formalised.
+
+\section*{Reproduction}
+The verification bundle accompanying this note contains the scripts and expected outputs. \texttt{run.sh quick} (about one CPU-minute on the reference machine) runs the lemma's constants and its negative control ($R_1=37/10$ must fail), the ball-arithmetic semantics test, the series fingerprint, cross-check and identity test, the integration on $[13/16,27/32]$, the negative control of the integration ($\rho=10^{-3}$ must abort), the refusal tests and the comparator's own controls. \texttt{run.sh full} adds the integration over $[0,1]$,
+\texttt{st\_cover2.py --R1 4 --R0 14 --N 75 --rho 1e-13 --rC 1/40 --m 4 --n 40 --k0 5} (the script's \texttt{--rC} is $r_J$),
+the outward-rounded bracket in $a$, and the compatibility checks against the stored consistency runs. \texttt{run.sh extra} reruns the consistency evidence of Section \ref{sec:evidence}. Every output is compared line by line with the expected output; only CPU-time fields are masked.
+
+\section*{Licence}
+Everything in this release, the programs included, is dedicated to the public domain under CC0~1.0. The fonts embedded in this PDF keep their own licences, listed in \texttt{licences/FONTS.txt} of the verification bundle; cited works keep their own rights.
+
+\appendix
+\section{Dictionary with the 2003 paper}\label{app:dict}
+
+The author copy of \cite{XT2003} on its second author's web page was used (pages 10--12, 48--53, 57--59). Its (1.20) is (E) with $C=2^{-1/3}a$; its (1.26) gives $\eta=\frac{2\sqrt2}{3}y^{3/2}$ and $\psi=yG-1$; its Theorem 4.9 constant is $S(a)$ of Theorem \ref{thm:stokes} at $C=2^{-1/3}a$, and its (1.24) multiplier is $\tilde S=3^{-1/6}2^{1/4}\cdot S$ composed with $a\mapsto2^{-1/3}a$ (the factor $c^{1/4}$ from $y^{1/4}=c^{1/4}\eta^{1/6}$). Four printed formulas differ from what (1.20) and (1.26) give:
+\begin{enumerate}[nosep]
+\item Lemma \ref{lem:cov} gives the coefficient $2C/3^{4/3}=2^{2/3}a/3^{4/3}$ of $\eta^{-4/3}$. Equations (4.16) and (4.10) carry $2^{2/3}a$ (respectively $2^{5/3}a$ inside the square root), in agreement; (1.27) and (4.12) print $2a$. With $C=2^{-1/3}a$, the quoted value $a=1.0278$ corresponds to $C=0.81577\ldots$; read literally, (4.12) would instead assign that value to $C=a=1.0278\ldots$. Both values lie in the lemma's parameter disc, but the identification and all consequences in this paper use $C=2^{-1/3}a$, as dictated by (1.20).
+\item (1.28) prints $\psi\sim2a/(3^{4/3}\eta^{4/3})$; the equation gives $\psi\sim-2C/(3^{4/3}\eta^{4/3})=-C/(2y^2)$. Its Theorem 4.2 uses only $\psi\to0$.
+\item Writing the constant term on the right-hand side of (1.20) as $C$, the recurrence for that equation gives the coefficient $g_5=3C^2/8$. The coefficient printed in the displayed expansion on p.~10 is $3\bar\delta_1^2/(5y^5)$. The remaining displayed coefficients reproduce the recurrence after the same parameter identification.
+\item (1.21) prints the sector $\arg y\in(-\pi,0]$ for $G\sim1/y$. (1.28) prints $0\le\arg\eta<5\pi/8$, that is $0\le\arg y<5\pi/12$, Theorem 1.9(1) the region $\arg\eta\in[0,5\pi/8]$, and Theorem 4.2 $\arg\eta\in(-\pi/8,5\pi/8)$. The sector printed in (1.21) differs from each of these.
+\end{enumerate}
+
+\section{Certified constants}\label{app:const}
+
+Start enclosures at $y_0=R_0e^{i\pi/3}$ (Theorem \ref{thm:start}); $N$ marked ``opt'' is the index before the least term of the majorant series. Each entry is the upper bound printed by \texttt{lemma\_constants.py} (four digits), rounded up to three significant digits.
+
+\begin{center}
+\small
+\begin{tabular}{rrcccc}
+\toprule
+$R_0$ & $N$ & $\delta_0$ & $\delta_1$ & $\rho_{\mathrm{real}}$ & $\rho_{\mathrm{cplx}}$\\
+\midrule
+10 & 45 (opt) & $3.60\times10^{-14}$ & $1.66\times10^{-12}$ & $3.31\times10^{-11}$ & $6.62\times10^{-11}$\\
+12 & 60 (opt) & $2.42\times10^{-18}$ & $1.46\times10^{-16}$ & $2.91\times10^{-15}$ & $5.81\times10^{-15}$\\
+14 & 75 (opt) & $7.41\times10^{-23}$ & $5.58\times10^{-21}$ & $1.12\times10^{-19}$ & $2.24\times10^{-19}$\\
+16 & 75 & $3.07\times10^{-27}$ & $2.82\times10^{-25}$ & $5.63\times10^{-24}$ & $1.13\times10^{-23}$\\
+18 & 75 & $4.22\times10^{-31}$ & $4.61\times10^{-29}$ & $9.21\times10^{-28}$ & $1.85\times10^{-27}$\\
+20 & 75 & $1.49\times10^{-34}$ & $1.91\times10^{-32}$ & $3.81\times10^{-31}$ & $7.62\times10^{-31}$\\
+24 & 75 & $1.62\times10^{-40}$ & $2.71\times10^{-38}$ & $5.42\times10^{-37}$ & $1.09\times10^{-36}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Real-axis tail (Theorem \ref{thm:tail}): $\kappa\le1.0584$; $|\partial_CG_0|\le5.4851$ for real $y\ge3.9$, $C\in[0,1]$. Main-set figures are in Section \ref{sec:lemma}.
+
+\section*{Data and code availability}
+Version 0.1.0-candidate of this note, with its scripts, reference outputs and the script \texttt{run.sh}, is archived at Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25627816}{10.5281/zenodo.25627816}, and is available at \url{https://github.com/ipitchford/saffman-taylor-selection-simple-zero}. The command \texttt{run.sh full} replays every check of the proof and compares each output line with the reference outputs; \texttt{run.sh extra} reruns the consistency evidence.
+
+\begin{thebibliography}{99}
+\bibitem{BCGG2025} I.~Baldom\'a, M.~J.~Capi\'nski, M.~Giralt, M.~Guardia, Breakdown of homoclinic orbits to $L_3$: nonvanishing of the Stokes constant, \emph{Discrete Contin. Dyn. Syst.} 45(1) (2025) 56--88, doi:10.3934/dcds.2024086; arXiv:2312.13138.
+\bibitem{BCGS2023} I.~Baldom\'a, M.~J.~Capi\'nski, M.~Guardia, T.~M.~Seara, Breakdown of heteroclinic connections in the analytic Hopf-zero singularity: rigorous computation of the Stokes constant, \emph{J. Nonlinear Sci.} 33 (2023) 28, doi:10.1007/s00332-022-09882-x; arXiv:2206.13840.
+\bibitem{BGG2026} V.~Baroncini, C.~Garc\'ia, E.~Garc\'ia-Ju\'arez, Nontrivial Muskat traveling bubbles, arXiv:2612.22766v2 (21 December 2026).
+\bibitem{Combescot1988} R.~Combescot, V.~Hakim, T.~Dombre, Y.~Pomeau, A.~Pumir, Analytic theory of Saffman--Taylor fingers, \emph{Phys. Rev. A} 37 (1988) 1270--1283 (cited as in \cite{XT2003}).
+\bibitem{CCK2004} O.~Costin, R.~D.~Costin, M.~Kohut, Rigorous bounds of Stokes constants for some nonlinear ordinary differential equations at rank-one irregular singularities, \emph{Proc. R. Soc. A} 460 (2004) 3631--3641, doi:10.1098/rspa.2004.1310; arXiv:math/0608316.
+\bibitem{LiuTanveer2004} X.~Liu, S.~Tanveer, Rigorous error bounds for computed Saffman-Taylor finger widths, 19 October 2004, pp.~36--42 of the report of the VIGRE Working Group on Exponential Asymptotics (The Ohio State University, Spring 2004), file \texttt{report-activity-58.pdf}. The address given in \cite{Rosenblatt2013}, \url{http://www.math.osu.edu/vigre/pdf/report-activity-58.pdf}, no longer serves the file; read from the Internet Archive copy of \url{http://www.math.ohio-state.edu/vigre/pdf/report-activity-58.pdf} (snapshots of 2 September 2006 and 30 August 2008), accessed 25 December 2026.
+\bibitem{Rosenblatt2013} H.~Rosenblatt, Asymptotics and Borel summability: applications to MHD, Boussinesq equations and rigorous Stokes constant calculations, PhD thesis, The Ohio State University, 2013, OhioLINK ETD osu1373987953 (read: the opening of Chapter~4 and its Sections 4.1 and 4.2.1--4.2.2, pp.~89--94, with Remark~4.2.5; the first lines of the proof of Lemma~4.2.3, p.~105; the start of Section~4.3; Section~4.3 from (4.41) to the end of the proof of Lemma~4.3.4, pp.~108--110; and the conclusion, pp.~112--113).
+\bibitem{SaffmanTaylor1958} P.~G.~Saffman, G.~Taylor, The penetration of a fluid into a porous medium or Hele-Shaw cell containing a more viscous liquid, \emph{Proc. R. Soc. Lond. A} 245 (1958) 312--329, doi:10.1098/rspa.1958.0085.
+\bibitem{XT2003} X.~Xie, S.~Tanveer, Rigorous results in steady finger selection in viscous fingering, \emph{Arch. Ration. Mech. Anal.} 166 (2003) 219--286, doi:10.1007/s00205-002-0235-4 (author copy from the second author's web page used; the journal version was not compared).
+\end{thebibliography}
+
+\end{document}

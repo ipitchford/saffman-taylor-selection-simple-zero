@@ -1,0 +1,21 @@
+arb.lower()/upper() are exact numbers bracketing 1/3                                     ok
+mid - rad >= lower and mid + rad <= upper (exact)                                        ok
+acb.abs_upper()^2 >= sup |w|^2 over the box, 400 random boxes (exact)                    ok
+     (largest relative excess of abs_upper^2 over the exact sup: 9.689e-58)
+ball product contains the exact product range, 400 random pairs (exact)                  ok
+centre + arb(0,1)*radius contains [c - r, c + r], 400 cases (exact)                      ok
+ball reciprocal contains the exact range, when 0 is excluded (exact)                     ok
+arb(0,1) contains [-1,1] (it is [-1-2^-29, 1+2^-29])                                     ok
+arb(0,1)*r contains [-r, r]                                                              ok
+comparison of overlapping balls is False both ways                                       ok
+comparison True only if certain: [0.3 +/- 0.1] < 0.5 True, < 0.35 False                  ok
+comparison with nan is False                                                             ok
+is_finite false for nan/inf and for 1/box containing 0                                   ok
+acb.contains(0) for a box around 0, not for a box away from 0                            ok
+arb(fmpz) exact for a 634-bit integer at 192 bits                                        ok
+arb(float) is the exact double                                                           ok
+exact 0 times ball is exact 0                                                            ok
+acb(0,-1)*arb has exact zero real part                                                   ok
+mid() has zero radius                                                                    ok
+exp of a box: real part contains exp(2/7)cos(t) at t = 0 and t = 0.002 (600-bit reference, exact comparison) ok
+surprises: 0
